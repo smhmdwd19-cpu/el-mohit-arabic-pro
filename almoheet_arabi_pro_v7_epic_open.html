@@ -1,0 +1,3506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+<meta name="description" content="المحيط العربي برو — المنصة الذكية المتكاملة للغة العربية للثانوية العامة في مصر. تتبع تقدم، إعراب تفاعلي، بنك أسئلة تكيّفي، بطاقات استذكار ذكية، وتحليل أداء.">
+<meta name="theme-color" content="#0b1224">
+<title>المحيط العربي برو | افتتاح أسطوري + محتوى ضخم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --bg: #060b19;
+    --bg-elevated: #0c1428;
+    --bg-card: rgba(15, 23, 42, 0.78);
+    --bg-glass: rgba(30, 41, 59, 0.55);
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-glow: rgba(59, 130, 246, 0.35);
+    --gold: #f59e0b;
+    --gold-glow: rgba(245, 158, 11, 0.3);
+    --success: #10b981;
+    --danger: #ef4444;
+    --border: rgba(148, 163, 184, 0.14);
+    --radius: 16px;
+    --shadow: 0 12px 40px rgba(0,0,0,0.25);
+    --font: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  }
+
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --bg-elevated: #ffffff;
+    --bg-card: rgba(255,255,255,0.92);
+    --bg-glass: rgba(241,245,249,0.88);
+    --text: #0f172a;
+    --text-muted: #475569;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-glow: rgba(29,78,216,0.2);
+    --gold: #d97706;
+    --gold-glow: rgba(217,119,6,0.2);
+    --border: rgba(15,23,42,0.1);
+    --shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background .35s, color .35s;
+    min-height: 100vh;
+  }
+
+  /* Ambient */
+  .ambient {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 50% at 90% -10%, var(--primary-glow), transparent 55%),
+      radial-gradient(ellipse 60% 40% at -10% 110%, var(--gold-glow), transparent 50%);
+  }
+
+  /* Progress bar top */
+  #scrollProgress {
+    position: fixed; top: 0; right: 0; height: 3px; width: 0;
+    background: linear-gradient(90deg, var(--gold), var(--primary));
+    z-index: 1000; transition: width .1s linear;
+  }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(18px) saturate(1.4);
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 4%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.8rem;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 1.4rem; font-weight: 900;
+    background: linear-gradient(135deg, #60a5fa, #fbbf24);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .logo span { font-size: 1.6rem; -webkit-text-fill-color: initial; }
+  nav { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; }
+  nav a {
+    color: var(--text); text-decoration: none; font-weight: 700;
+    font-size: 0.92rem; padding: 0.35rem 0.6rem; border-radius: 8px;
+    transition: color .2s, background .2s;
+  }
+  nav a:hover { color: var(--gold); background: rgba(245,158,11,0.08); }
+
+  /* Buttons */
+  .btn {
+    padding: 0.55rem 1.15rem; border-radius: 12px; border: none;
+    font-weight: 800; font-family: inherit; cursor: pointer;
+    font-size: 0.9rem; transition: transform .2s, box-shadow .2s, opacity .2s;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+    color: #fff; box-shadow: 0 4px 18px var(--primary-glow);
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #d97706);
+    color: #111; box-shadow: 0 4px 18px var(--gold-glow);
+  }
+  .btn-outline {
+    background: transparent; border: 1px solid var(--border); color: var(--text);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-ghost { background: var(--bg-glass); color: var(--text); border: 1px solid var(--border); }
+  .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.82rem; border-radius: 9px; }
+
+  /* Layout */
+  .container { max-width: 1200px; margin: 0 auto; padding: 2.2rem 4%; }
+  .card {
+    background: var(--bg-card); backdrop-filter: blur(14px);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.5rem; box-shadow: var(--shadow);
+  }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 2.5rem;
+    align-items: center; padding: 3rem 4% 2rem; max-width: 1200px; margin: 0 auto;
+  }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 1.8rem; }
+    .hero-actions { justify-content: center; }
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.35rem 0.95rem; border-radius: 999px;
+    background: rgba(245,158,11,0.12); color: var(--gold);
+    border: 1px solid rgba(245,158,11,0.3); font-size: 0.84rem; font-weight: 800;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 2.85rem); line-height: 1.25;
+    font-weight: 900; margin-bottom: 0.9rem;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: var(--text-muted); font-size: 1.08rem; margin-bottom: 1.4rem; max-width: 540px; }
+  .hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
+  .typed {
+    min-height: 1.8rem; font-weight: 800; color: var(--gold);
+    font-size: 1.2rem; margin-bottom: 1.1rem;
+  }
+  .typed::after { content: "|"; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem;
+  }
+  @media (max-width: 700px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+  .stat-box {
+    background: var(--bg-glass); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1rem 0.6rem; text-align: center;
+    transition: transform .25s, border-color .25s;
+  }
+  .stat-box:hover { transform: translateY(-3px); border-color: var(--gold); }
+  .stat-box h3 { font-size: 1.45rem; color: var(--gold); font-weight: 900; }
+  .stat-box p { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+
+  /* Section */
+  .section-title { text-align: center; margin-bottom: 2rem; }
+  .section-title h2 {
+    font-size: 1.85rem; font-weight: 900; margin-bottom: 0.35rem;
+  }
+  .section-title h2::after {
+    content: ""; display: block; width: 56px; height: 4px;
+    margin: 0.55rem auto 0; border-radius: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--gold));
+  }
+  .section-title p { color: var(--text-muted); font-size: 0.98rem; }
+
+  /* Filter */
+  .filter-bar {
+    display: flex; justify-content: center; gap: 0.6rem;
+    margin-bottom: 1.8rem; flex-wrap: wrap;
+  }
+
+  /* Courses */
+  .courses-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem;
+  }
+  .course-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform .25s, border-color .25s;
+  }
+  .course-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+  .course-tag {
+    display: inline-block; padding: 0.28rem 0.75rem; border-radius: 8px;
+    font-size: 0.8rem; font-weight: 800;
+    background: rgba(59,130,246,0.14); color: #60a5fa; margin-bottom: 0.7rem;
+  }
+  .course-card h4 { color: var(--gold); margin: 0.75rem 0 0.25rem; font-size: 1rem; }
+  .course-card label {
+    display: flex; gap: 0.5rem; align-items: flex-start; cursor: pointer;
+    color: var(--text-muted); font-size: 0.92rem; padding: 0.18rem 0;
+  }
+  .course-card label.on { text-decoration: line-through; opacity: 0.55; }
+  .course-card input[type="checkbox"] {
+    width: auto; margin: 0.3rem 0 0; accent-color: var(--success);
+  }
+  .bar {
+    height: 8px; background: var(--border); border-radius: 6px;
+    margin: 0.45rem 0 0.9rem; overflow: hidden;
+  }
+  .bar i {
+    display: block; height: 100%; background: linear-gradient(90deg, var(--success), #34d399);
+    width: 0; transition: width .4s ease; border-radius: 6px;
+  }
+  .pc { font-size: 0.86rem; color: var(--text-muted); }
+  .lbtn {
+    font: inherit; font-size: 0.78rem; background: var(--gold); color: #111;
+    border: 0; border-radius: 7px; padding: 0.12rem 0.5rem;
+    margin-inline-start: 0.35rem; cursor: pointer; font-weight: 700;
+  }
+
+  /* Dashboard */
+  .dashboard-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 1rem; padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border); margin-bottom: 1.4rem;
+  }
+  .countdown-pill {
+    background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3);
+    color: #f87171; padding: 0.4rem 0.9rem; border-radius: 999px;
+    font-weight: 800; font-size: 0.86rem;
+  }
+  .upgrade-panel {
+    margin: 1rem 0 1.5rem; padding: 1.2rem;
+    border: 1px solid var(--border); border-radius: 16px; background: var(--bg-glass);
+  }
+  .upgrade-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem;
+  }
+  .upgrade-stat {
+    padding: 0.9rem; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--bg-card);
+  }
+  .upgrade-stat strong { display: block; font-size: 1.4rem; color: var(--gold); }
+  .upgrade-stat span { font-size: 0.82rem; color: var(--text-muted); }
+  .meter {
+    height: 9px; background: var(--border); border-radius: 20px;
+    overflow: hidden; margin: 0.45rem 0 0;
+  }
+  .meter > i {
+    display: block; height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    border-radius: 20px; transition: width .4s ease;
+  }
+  .upgrade-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+  .upgrade-actions .btn { flex: 1 1 140px; }
+  .safe-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem; line-height: 1.55; }
+
+  /* Tools grid */
+  .tools {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  .tool {
+    display: flex; flex-direction: column; gap: 0.25rem; align-items: center;
+    text-align: center; padding: 1.15rem 0.7rem; border-radius: 16px;
+    border: 1px solid var(--border); background: var(--bg-glass);
+    color: var(--text); cursor: pointer; transition: .25s; font-family: inherit;
+  }
+  .tool span { font-size: 1.9rem; }
+  .tool small { color: var(--text-muted); font-size: 0.78rem; }
+  .tool:hover {
+    transform: translateY(-4px); border-color: var(--gold);
+    box-shadow: 0 10px 28px var(--gold-glow);
+  }
+
+  /* Tabs & panels */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeUp .3s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  input, textarea, select {
+    width: 100%; padding: 0.75rem 1rem; border-radius: 11px;
+    border: 1px solid var(--border); background: var(--bg-glass);
+    color: var(--text); font-size: 0.95rem; font-family: inherit;
+    margin-bottom: 0.85rem; outline: none; transition: border-color .2s;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+  .result-box {
+    background: var(--bg-glass); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.1rem; margin-top: 0.9rem;
+  }
+
+  /* Flashcards */
+  .flashcard-container {
+    perspective: 1200px; max-width: 480px; margin: 1rem auto; cursor: pointer;
+  }
+  .flashcard {
+    width: 100%; min-height: 200px; position: relative;
+    transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flashcard-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 1.5rem; border-radius: 16px; border: 1px solid var(--gold);
+    background: var(--bg-glass); text-align: center;
+  }
+  .flashcard-back {
+    transform: rotateY(180deg);
+    background: rgba(245,158,11,0.1);
+  }
+
+  /* Quiz */
+  .quiz-option {
+    display: block; width: 100%; text-align: right;
+    padding: 0.8rem 1rem; margin-bottom: 0.55rem; border-radius: 11px;
+    border: 1px solid var(--border); background: var(--bg-glass);
+    color: var(--text); cursor: pointer; font-weight: 700; font-family: inherit;
+    transition: .2s;
+  }
+  .quiz-option:hover { border-color: var(--gold); }
+  .quiz-option.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .quiz-option.correct { background: var(--success); color: #fff; border-color: var(--success); }
+  .quiz-option.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .qx { color: var(--text-muted); font-size: 0.88rem; margin: 0.25rem 0 0; }
+
+  /* Two col */
+  .two-col {
+    display: grid; grid-template-columns: 1.35fr 0.75fr; gap: 1.4rem;
+  }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* Steps */
+  .steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem;
+  }
+  .step { text-align: center; }
+  .step i {
+    display: inline-grid; place-items: center; width: 3rem; height: 3rem;
+    border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--gold));
+    color: #fff; font-style: normal; font-weight: 900; font-size: 1.25rem; margin-bottom: 0.55rem;
+  }
+  .step p { color: var(--text-muted); font-size: 0.92rem; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(7px); display: none; justify-content: center;
+    align-items: center; z-index: 200; padding: 1rem;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 1.7rem; width: 100%; max-width: 520px;
+    position: relative; max-height: 90vh; overflow: auto;
+    animation: pop .28s ease;
+  }
+  .modal-box.tool { max-width: 680px; }
+  .modal-box.wide { max-width: 860px; }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.93) translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  .x {
+    position: absolute; top: 0.75rem; left: 0.75rem;
+    background: var(--bg-glass); border: 1px solid var(--border);
+    color: var(--text); width: 2rem; height: 2rem; border-radius: 50%;
+    cursor: pointer; font-size: 1rem; display: grid; place-items: center;
+  }
+  .x:hover { background: var(--gold); color: #111; }
+
+  /* Video */
+  .vstage {
+    position: relative; background: #000; border-radius: 12px;
+    overflow: hidden; aspect-ratio: 16/9;
+  }
+  .vstage iframe, .vstage video { width: 100%; height: 100%; border: 0; display: block; }
+  .vmark {
+    position: absolute; top: 10%; right: 8%; font-size: 0.82rem;
+    color: rgba(255,255,255,0.38); font-weight: 700; pointer-events: none;
+    animation: wm 12s infinite alternate ease-in-out;
+  }
+  @keyframes wm {
+    0% { top: 10%; right: 8%; }
+    50% { top: 72%; right: 48%; }
+    100% { top: 28%; right: 65%; }
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 22px; left: 22px; z-index: 400;
+    background: var(--bg-card); border-right: 4px solid var(--gold);
+    color: var(--text); padding: 0.9rem 1.25rem; border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: none;
+    font-weight: 800; max-width: 340px; animation: slideIn .35s ease;
+  }
+  @keyframes slideIn { from { transform: translateX(-28px); opacity: 0; } }
+
+  /* FAB */
+  .fab {
+    position: fixed; bottom: 22px; right: 22px; display: flex;
+    flex-direction: column; gap: 0.55rem; z-index: 150;
+  }
+  .fab button {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 1px solid var(--gold); background: var(--bg-card);
+    color: var(--text); font-size: 1.2rem; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.28); transition: .25s;
+    display: grid; place-items: center; font-family: inherit;
+  }
+  .fab button:hover { transform: scale(1.1) rotate(-5deg); }
+
+  /* Search results */
+  .sres {
+    display: block; width: 100%; text-align: right;
+    padding: 0.7rem 1rem; margin-top: 0.4rem; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg-glass);
+    color: var(--text); cursor: pointer; font-family: inherit; transition: .2s;
+  }
+  .sres:hover { border-color: var(--gold); transform: translateX(-4px); }
+
+  /* Details */
+  details {
+    border: 1px solid var(--border); border-radius: 11px;
+    padding: 0.65rem 1rem; margin: 0.5rem 0; background: var(--bg-glass);
+  }
+  summary { cursor: pointer; font-weight: 800; }
+  details p { color: var(--text-muted); margin-top: 0.4rem; font-size: 0.92rem; }
+
+  /* Achievements */
+  .ach-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.7rem;
+    margin-top: 0.8rem;
+  }
+  .ach-badge {
+    text-align: center; padding: 0.75rem 0.4rem; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--bg-glass);
+    font-size: 0.78rem; opacity: 0.4; transition: .3s;
+  }
+  .ach-badge.unlocked {
+    opacity: 1; border-color: var(--gold);
+    background: rgba(245,158,11,0.1); box-shadow: 0 0 16px var(--gold-glow);
+  }
+  .ach-badge span { display: block; font-size: 1.6rem; margin-bottom: 0.25rem; }
+
+  /* Weak areas */
+  .weak-tag {
+    display: inline-block; padding: 0.3rem 0.7rem; border-radius: 8px;
+    background: rgba(239,68,68,0.12); color: #f87171;
+    border: 1px solid rgba(239,68,68,0.25); font-size: 0.8rem;
+    font-weight: 700; margin: 0.2rem;
+  }
+
+  /* Daily challenge */
+  .challenge-box {
+    background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(245,158,11,0.1));
+    border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  /* Confetti */
+  .conf {
+    position: fixed; top: -2rem; z-index: 500; font-size: 1.35rem;
+    pointer-events: none; animation: fall 2.7s linear forwards;
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(420deg); } }
+
+  /* Reveal */
+  .js .reveal:not(.in) { opacity: 0; transform: translateY(18px); }
+  .js .reveal.in { animation: up .55s backwards; }
+  @keyframes up { from { opacity: 0; transform: translateY(18px); } }
+
+  /* Splash base (overridden by EPIC SPLASH block later) */
+  @keyframes bob { 50% { transform: translateY(-12px); } }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border); padding: 2rem 4%;
+    text-align: center; margin-top: 3rem; background: var(--bg-card);
+  }
+  .dev-badge {
+    display: inline-block; margin-top: 0.7rem; padding: 0.45rem 1.2rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(59,130,246,0.15));
+    border: 1px solid var(--gold); color: var(--gold);
+    font-weight: 800; font-size: 0.92rem;
+  }
+  .slogan { font-weight: 800; color: var(--gold); margin-top: 0.5rem; }
+
+  /* Responsive tweaks */
+  @media (max-width: 700px) {
+    header { padding: 0.65rem 3.5%; }
+    nav a { font-size: 0.8rem; }
+    .container { padding: 1.5rem 3.5%; }
+    .hero h1 { font-size: 1.9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .js .reveal:not(.in) { opacity: 1; transform: none; }
+    #splash { display: none; }
+  }
+
+  /* New: Smart insights */
+  .insight-card {
+    border-right: 4px solid var(--primary);
+    background: var(--bg-glass);
+    padding: 0.9rem 1rem;
+    border-radius: 0 12px 12px 0;
+    margin: 0.6rem 0;
+    font-size: 0.92rem;
+  }
+  .insight-card.gold { border-right-color: var(--gold); }
+  .insight-card.danger { border-right-color: var(--danger); }
+
+  /* Level system */
+  .level-bar {
+    height: 10px; background: var(--border); border-radius: 20px;
+    overflow: hidden; margin: 0.4rem 0; position: relative;
+  }
+  .level-bar i {
+    display: block; height: 100%;
+    background: linear-gradient(90deg, #8b5cf6, var(--gold), #f472b6);
+    background-size: 200% 100%;
+    border-radius: 20px; transition: width .6s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: levelShimmer 3s linear infinite;
+  }
+  @keyframes levelShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ========== MEGA ANIMATIONS PACK ========== */
+
+  /* Floating orbs background */
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(70px); pointer-events: none; z-index: -1;
+    opacity: 0.55; animation: orbFloat 20s ease-in-out infinite;
+  }
+  .orb-1 { width: 340px; height: 340px; background: rgba(59,130,246,0.22); top: -100px; right: -80px; }
+  .orb-2 { width: 280px; height: 280px; background: rgba(245,158,11,0.16); bottom: -80px; left: -50px; animation-delay: -7s; }
+  .orb-3 { width: 200px; height: 200px; background: rgba(167,139,250,0.14); top: 45%; left: 25%; animation-delay: -13s; animation-duration: 24s; }
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(50px, -40px) scale(1.1); }
+    50% { transform: translate(-20px, 30px) scale(0.92); }
+    75% { transform: translate(35px, 15px) scale(1.05); }
+  }
+
+  /* Ambient pulse */
+  .ambient {
+    animation: ambientPulse 14s ease-in-out infinite alternate;
+  }
+  @keyframes ambientPulse {
+    0% { opacity: 0.65; filter: hue-rotate(0deg) brightness(1); }
+    100% { opacity: 1; filter: hue-rotate(20deg) brightness(1.15); }
+  }
+
+  /* Header entrance */
+  header {
+    animation: headerIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes headerIn {
+    from { transform: translateY(-110%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Logo effects */
+  .logo {
+    background: linear-gradient(135deg, #60a5fa, #fbbf24, #a78bfa, #60a5fa);
+    background-size: 300% auto;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: logoGradient 5s linear infinite;
+  }
+  @keyframes logoGradient { to { background-position: 300% center; } }
+  .logo span {
+    display: inline-block;
+    animation: logoWave 2.8s ease-in-out infinite;
+    -webkit-text-fill-color: initial;
+  }
+  @keyframes logoWave {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    30% { transform: translateY(-6px) rotate(12deg) scale(1.08); }
+    60% { transform: translateY(-2px) rotate(-6deg) scale(1.02); }
+  }
+
+  /* Nav underline animation */
+  nav a {
+    position: relative;
+    transition: color .25s, background .25s, transform .25s;
+  }
+  nav a::after {
+    content: ''; position: absolute; bottom: 2px; right: 50%; width: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--primary));
+    transition: width .35s cubic-bezier(0.16, 1, 0.3, 1), right .35s;
+    border-radius: 2px;
+  }
+  nav a:hover { transform: translateY(-2px); color: var(--gold); }
+  nav a:hover::after { width: 80%; right: 10%; }
+
+  /* Buttons - magnetic hover + ripple */
+  .btn {
+    position: relative; overflow: hidden;
+    transition: transform .25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .25s, opacity .2s;
+  }
+  .btn::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: none;
+  }
+  .btn:hover::before { animation: btnShine 0.7s ease; }
+  @keyframes btnShine {
+    to { transform: translateX(120%); }
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.03); }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary:hover { box-shadow: 0 8px 28px var(--primary-glow), 0 0 0 1px rgba(59,130,246,0.3); }
+  .btn-gold:hover { box-shadow: 0 8px 28px var(--gold-glow), 0 0 0 1px rgba(245,158,11,0.35); }
+
+  /* Cards lift + glow */
+  .card {
+    transition: transform .35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .35s, border-color .3s;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 0 1px rgba(245,158,11,0.15);
+  }
+  .course-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    border-color: var(--primary);
+    box-shadow: 0 22px 55px rgba(59,130,246,0.18);
+  }
+
+  /* Stat boxes pop */
+  .stat-box {
+    transition: transform .3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color .25s, box-shadow .3s;
+  }
+  .stat-box:hover {
+    transform: translateY(-6px) scale(1.04);
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px var(--gold-glow);
+  }
+  .stat-box h3 {
+    transition: transform .3s;
+  }
+  .stat-box:hover h3 { transform: scale(1.12); }
+
+  /* Tools bounce */
+  .tool {
+    transition: transform .35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color .25s, box-shadow .3s;
+  }
+  .tool:hover {
+    transform: translateY(-8px) scale(1.05);
+    border-color: var(--gold);
+    box-shadow: 0 16px 40px var(--gold-glow);
+  }
+  .tool span {
+    display: inline-block;
+    transition: transform .4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .tool:hover span { transform: scale(1.25) rotate(-8deg); }
+
+  /* Hero entrance */
+  .hero > div:first-child {
+    animation: heroTextIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  }
+  .hero > .card {
+    animation: heroCardIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+  }
+  @keyframes heroTextIn {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes heroCardIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Badge pulse */
+  .badge {
+    animation: badgePulse 3s ease-in-out infinite;
+  }
+  @keyframes badgePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.25); }
+    50% { box-shadow: 0 0 0 8px rgba(245,158,11,0); }
+  }
+
+  /* Section title underline draw */
+  .section-title h2::after {
+    animation: underlineDraw 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes underlineDraw {
+    from { width: 0; opacity: 0; }
+    to { width: 56px; opacity: 1; }
+  }
+
+  /* Progress bars fill animation */
+  .bar i, .meter > i {
+    transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  /* Flashcard 3D improved */
+  .flashcard {
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .flashcard-container:hover .flashcard:not(.flipped) {
+    transform: rotateY(8deg) scale(1.02);
+  }
+  .flashcard-face {
+    transition: box-shadow .3s;
+  }
+  .flashcard-container:hover .flashcard-face {
+    box-shadow: 0 0 30px var(--gold-glow);
+  }
+
+  /* Quiz options */
+  .quiz-option {
+    transition: transform .2s, border-color .2s, background .2s, box-shadow .2s;
+  }
+  .quiz-option:hover {
+    transform: translateX(-6px);
+    border-color: var(--gold);
+    box-shadow: 4px 0 0 var(--gold);
+  }
+  .quiz-option.selected {
+    animation: selectPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes selectPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+  .quiz-option.correct {
+    animation: correctFlash 0.5s ease;
+  }
+  @keyframes correctFlash {
+    0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+    50% { box-shadow: 0 0 0 10px rgba(16,185,129,0); }
+    100% { box-shadow: none; }
+  }
+  .quiz-option.wrong {
+    animation: wrongShake 0.45s ease;
+  }
+  @keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  /* Modal pop improved */
+  .modal-backdrop {
+    transition: background .3s;
+  }
+  .modal-backdrop.open {
+    animation: backdropIn 0.3s ease both;
+  }
+  @keyframes backdropIn {
+    from { background: rgba(0,0,0,0); }
+    to { background: rgba(0,0,0,0.72); }
+  }
+  .modal-box {
+    animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.88) translateY(24px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Toast slide */
+  .toast {
+    animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes toastIn {
+    from { transform: translateX(-40px) scale(0.9); opacity: 0; }
+    to { transform: translateX(0) scale(1); opacity: 1; }
+  }
+
+  /* Achievement badges unlock */
+  .ach-badge {
+    transition: transform .35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity .3s, box-shadow .3s, border-color .3s;
+  }
+  .ach-badge.unlocked {
+    animation: badgeUnlock 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes badgeUnlock {
+    0% { transform: scale(0.5) rotate(-15deg); opacity: 0; }
+    60% { transform: scale(1.15) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .ach-badge.unlocked:hover {
+    transform: scale(1.1) translateY(-4px);
+    box-shadow: 0 10px 25px var(--gold-glow);
+  }
+
+  /* Confetti improved */
+  .conf {
+    position: fixed; top: -2rem; z-index: 500; font-size: 1.4rem;
+    pointer-events: none;
+    animation: confFall 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  @keyframes confFall {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg) scale(0.6); opacity: 0; }
+  }
+
+  /* ========== EPIC SPLASH OPENING ========== */
+  #splash {
+    position: fixed; inset: 0; z-index: 9999;
+    display: grid; place-items: center;
+    background: radial-gradient(ellipse at center, #0c1428 0%, #060b19 55%, #020617 100%);
+    overflow: hidden;
+    animation: splashOut 1.1s 2.8s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+  }
+  #splash::before {
+    content: '';
+    position: absolute; inset: -20%;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(59,130,246,0.25), transparent 45%),
+      radial-gradient(circle at 70% 60%, rgba(245,158,11,0.18), transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(167,139,250,0.12), transparent 50%);
+    animation: splashBgPulse 2.5s ease-in-out infinite alternate;
+  }
+  @keyframes splashBgPulse {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.15); opacity: 1; }
+  }
+  @keyframes splashOut {
+    0% { opacity: 1; filter: blur(0); transform: scale(1); }
+    100% { opacity: 0; visibility: hidden; filter: blur(12px); transform: scale(1.08); }
+  }
+  .splash-inner {
+    position: relative; z-index: 2; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  }
+  .sp-ring {
+    position: absolute; width: 140px; height: 140px; border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: var(--gold);
+    border-right-color: rgba(59,130,246,0.6);
+    animation: spRingSpin 1.2s linear infinite, spRingIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .sp-ring:nth-child(2) {
+    width: 180px; height: 180px;
+    border-top-color: rgba(59,130,246,0.7);
+    border-right-color: var(--gold);
+    animation-duration: 1.8s, 0.8s;
+    animation-direction: reverse, normal;
+    animation-delay: 0s, 0.1s;
+  }
+  .sp-ring:nth-child(3) {
+    width: 220px; height: 220px;
+    border-top-color: rgba(167,139,250,0.5);
+    border-left-color: rgba(245,158,11,0.4);
+    animation-duration: 2.4s, 0.8s;
+    animation-delay: 0s, 0.2s;
+  }
+  @keyframes spRingSpin { to { transform: rotate(360deg); } }
+  @keyframes spRingIn {
+    from { opacity: 0; transform: scale(0.3); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .sp-e {
+    font-size: 5rem; line-height: 1;
+    position: relative; z-index: 3;
+    animation:
+      splashEmojiIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+      splashEmojiFloat 2s 1s ease-in-out infinite;
+    filter: drop-shadow(0 0 24px rgba(245,158,11,0.5));
+  }
+  @keyframes splashEmojiIn {
+    0% { transform: scale(0) rotate(-200deg); opacity: 0; }
+    55% { transform: scale(1.35) rotate(12deg); opacity: 1; }
+    75% { transform: scale(0.9) rotate(-6deg); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  @keyframes splashEmojiFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .sp-t {
+    font-weight: 900; font-size: clamp(1.6rem, 5vw, 2.2rem);
+    margin-top: 1.2rem; position: relative; z-index: 3;
+    background: linear-gradient(90deg, #60a5fa, #fbbf24, #a78bfa, #60a5fa);
+    background-size: 300% auto;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation:
+      splashTitleIn 0.9s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both,
+      logoGradient 4s linear infinite;
+    letter-spacing: 0.02em;
+  }
+  @keyframes splashTitleIn {
+    from { opacity: 0; transform: translateY(28px) scale(0.9); filter: blur(8px); letter-spacing: 0.4em; }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); letter-spacing: 0.02em; }
+  }
+  .sp-sub {
+    color: var(--text-muted); font-size: 1rem; font-weight: 700;
+    position: relative; z-index: 3;
+    animation: splashSubIn 0.8s 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes splashSubIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .sp-bar {
+    width: 160px; height: 3px; margin-top: 1.1rem;
+    background: rgba(148,163,184,0.2); border-radius: 4px;
+    overflow: hidden; position: relative; z-index: 3;
+    animation: splashSubIn 0.6s 0.85s both;
+  }
+  .sp-bar i {
+    display: block; height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--primary), var(--gold), #a78bfa);
+    border-radius: 4px;
+    animation: splashLoad 1.6s 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes splashLoad {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  .sp-particles {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  }
+  .sp-dot {
+    position: absolute; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--gold); opacity: 0;
+    animation: spDotFly 2s ease-out forwards;
+  }
+  @keyframes spDotFly {
+    0% { opacity: 0; transform: translate(0,0) scale(0); }
+    20% { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+  }
+  /* Body content delayed reveal after splash */
+  body.splash-wait header,
+  body.splash-wait .hero,
+  body.splash-wait .ambient,
+  body.splash-wait .mesh,
+  body.splash-wait .orb {
+    opacity: 0;
+  }
+  body.splash-done header {
+    animation: headerIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body.splash-done .hero > div:first-child {
+    animation: heroTextIn 0.9s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body.splash-done .hero > .card {
+    animation: heroCardIn 1s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  body.splash-done .ambient,
+  body.splash-done .mesh,
+  body.splash-done .orb {
+    animation: fadeInSoft 1s 0.1s both;
+  }
+  @keyframes fadeInSoft {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Reveal on scroll - improved */
+  .js .reveal:not(.in) {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  .js .reveal.in {
+    animation: revealUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes revealUp {
+    from { opacity: 0; transform: translateY(28px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Steps number pop */
+  .step i {
+    transition: transform .35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: stepGlow 3s ease-in-out infinite;
+  }
+  .step:hover i { transform: scale(1.2) rotate(-8deg); }
+  @keyframes stepGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.3); }
+    50% { box-shadow: 0 0 0 10px rgba(59,130,246,0); }
+  }
+
+  /* Challenge box glow */
+  .challenge-box {
+    position: relative;
+    overflow: hidden;
+  }
+  .challenge-box::before {
+    content: '';
+    position: absolute; inset: -2px;
+    background: linear-gradient(90deg, transparent, rgba(245,158,11,0.15), transparent);
+    animation: challengeSweep 4s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes challengeSweep {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  /* Countdown pill pulse when urgent */
+  .countdown-pill {
+    transition: transform .3s, background .3s;
+  }
+  .countdown-pill:hover { transform: scale(1.05); }
+
+  /* FAB bounce in */
+  .fab button {
+    transition: transform .3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow .3s;
+    animation: fabIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .fab button:nth-child(1) { animation-delay: 0.8s; }
+  .fab button:nth-child(2) { animation-delay: 0.95s; }
+  @keyframes fabIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .fab button:hover {
+    transform: scale(1.15) rotate(-8deg);
+    box-shadow: 0 8px 25px var(--gold-glow);
+  }
+
+  /* Input focus glow */
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+    transition: border-color .2s, box-shadow .25s;
+  }
+
+  /* Insight cards slide */
+  .insight-card {
+    animation: insightSlide 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes insightSlide {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Scroll progress shine */
+  #scrollProgress {
+    background: linear-gradient(90deg, var(--gold), var(--primary), #a78bfa);
+    box-shadow: 0 0 14px var(--gold-glow);
+  }
+
+  /* Typed cursor */
+  .typed::after {
+    animation: blink 0.9s steps(2) infinite;
+  }
+
+  /* ========== LEGENDARY EFFECTS ========== */
+
+  /* Animated mesh gradient overlay */
+  .mesh {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.4;
+    background:
+      radial-gradient(at 20% 30%, rgba(59,130,246,0.15) 0%, transparent 50%),
+      radial-gradient(at 80% 20%, rgba(245,158,11,0.1) 0%, transparent 45%),
+      radial-gradient(at 50% 80%, rgba(167,139,250,0.12) 0%, transparent 50%);
+    animation: meshMove 25s ease-in-out infinite alternate;
+  }
+  @keyframes meshMove {
+    0% { transform: scale(1) translate(0,0); }
+    50% { transform: scale(1.08) translate(-2%, 1%); }
+    100% { transform: scale(1.03) translate(1%, -2%); }
+  }
+
+  /* 3D tilt cards */
+  .tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease-out, box-shadow 0.3s;
+  }
+
+  /* Particle canvas layer */
+  #particles {
+    position: fixed; inset: 0; z-index: 400; pointer-events: none;
+  }
+
+  /* Glow ring on success */
+  .glow-ring {
+    position: fixed; border-radius: 50%;
+    border: 3px solid var(--gold);
+    pointer-events: none; z-index: 420;
+    animation: ringExpand 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes ringExpand {
+    0% { width: 20px; height: 20px; opacity: 1; margin: -10px; }
+    100% { width: 180px; height: 180px; opacity: 0; margin: -90px; }
+  }
+
+  /* Floating sparkles */
+  .sparkle {
+    position: fixed; pointer-events: none; z-index: 410;
+    font-size: 0.9rem;
+    animation: sparkleFloat 1.2s ease-out forwards;
+  }
+  @keyframes sparkleFloat {
+    0% { transform: translate(0,0) scale(0) rotate(0); opacity: 1; }
+    40% { transform: translate(var(--sx), var(--sy)) scale(1.3) rotate(120deg); opacity: 1; }
+    100% { transform: translate(calc(var(--sx) * 1.6), calc(var(--sy) * 1.8)) scale(0) rotate(280deg); opacity: 0; }
+  }
+
+  /* Magnetic button feel */
+  .btn-magnetic {
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Hero gradient text animate */
+  .hero h1 span {
+    background: linear-gradient(90deg, #fbbf24, #f59e0b, #f472b6, #a78bfa, #60a5fa, #fbbf24);
+    background-size: 300% auto;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: heroGradient 6s linear infinite;
+  }
+  @keyframes heroGradient { to { background-position: 300% center; } }
+
+  /* Stats number pop when counting */
+  .stat-box h3 {
+    display: inline-block;
+  }
+  .stat-box h3.pop {
+    animation: numPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes numPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); color: var(--gold); }
+    100% { transform: scale(1); }
+  }
+
+  /* Progress bar liquid fill */
+  .bar i, .meter > i, .level-bar i {
+    position: relative;
+    overflow: hidden;
+  }
+  .bar i::after, .meter > i::after {
+    content: '';
+    position: absolute; top: 0; left: -50%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    animation: liquidShine 2s infinite;
+  }
+  @keyframes liquidShine {
+    0% { left: -50%; }
+    100% { left: 120%; }
+  }
+
+  /* Course checkbox celebration */
+  .course-card label input:checked {
+    animation: checkBounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes checkBounce {
+    0% { transform: scale(0.5); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+
+  /* Wave divider animation */
+  .wave path {
+    animation: waveMove 8s ease-in-out infinite;
+  }
+  @keyframes waveMove {
+    0%, 100% { d: path("M0 40 C240 90 480 0 720 40 S1200 80 1440 30 V80 H0Z"); }
+  }
+
+  /* Stagger children */
+  .stagger > * {
+    opacity: 0;
+    animation: staggerIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .stagger > *:nth-child(1) { animation-delay: 0.05s; }
+  .stagger > *:nth-child(2) { animation-delay: 0.12s; }
+  .stagger > *:nth-child(3) { animation-delay: 0.19s; }
+  .stagger > *:nth-child(4) { animation-delay: 0.26s; }
+  .stagger > *:nth-child(5) { animation-delay: 0.33s; }
+  .stagger > *:nth-child(6) { animation-delay: 0.40s; }
+  .stagger > *:nth-child(7) { animation-delay: 0.47s; }
+  .stagger > *:nth-child(8) { animation-delay: 0.54s; }
+  @keyframes staggerIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Live indicator pulse */
+  .live-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--success); margin-left: 6px;
+    animation: livePulse 1.5s ease infinite;
+    box-shadow: 0 0 0 0 rgba(16,185,129,0.5);
+  }
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+    100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  }
+
+  /* Score fly-up */
+  .score-fly {
+    position: fixed; z-index: 430; font-weight: 900; font-size: 1.3rem;
+    color: var(--gold); pointer-events: none;
+    animation: scoreFly 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    text-shadow: 0 0 12px var(--gold-glow);
+  }
+  @keyframes scoreFly {
+    0% { opacity: 1; transform: translateY(0) scale(0.8); }
+    30% { transform: translateY(-20px) scale(1.2); }
+    100% { opacity: 0; transform: translateY(-80px) scale(1); }
+  }
+
+  /* Modal emoji bounce */
+  #celebEmo {
+    display: inline-block;
+    animation: celebBounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes celebBounce {
+    0% { transform: scale(0) rotate(-30deg); }
+    50% { transform: scale(1.3) rotate(10deg); }
+    70% { transform: scale(0.9) rotate(-5deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  /* Border gradient animate on special cards */
+  .glow-border {
+    position: relative;
+  }
+  .glow-border::before {
+    content: '';
+    position: absolute; inset: -1px; border-radius: inherit;
+    background: linear-gradient(var(--angle, 0deg), var(--primary), var(--gold), #a78bfa, var(--primary));
+    z-index: -1;
+    animation: borderRotate 4s linear infinite;
+    opacity: 0.6;
+  }
+  @keyframes borderRotate {
+    to { --angle: 360deg; }
+  }
+  @property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  /* Cursor glow follower (subtle) */
+  .cursor-glow {
+    position: fixed; width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,130,246,0.08), transparent 70%);
+    pointer-events: none; z-index: -1;
+    transform: translate(-50%, -50%);
+    transition: left 0.15s ease-out, top 0.15s ease-out;
+  }
+
+  /* Page load stagger for hero stats */
+  .stats-row .stat-box {
+    opacity: 0;
+    animation: staggerIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .stats-row .stat-box:nth-child(1) { animation-delay: 0.5s; }
+  .stats-row .stat-box:nth-child(2) { animation-delay: 0.62s; }
+  .stats-row .stat-box:nth-child(3) { animation-delay: 0.74s; }
+  .stats-row .stat-box:nth-child(4) { animation-delay: 0.86s; }
+
+  /* Tools grid stagger */
+  .tools .tool {
+    opacity: 0;
+    animation: staggerIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .tools .tool:nth-child(1) { animation-delay: 0.05s; }
+  .tools .tool:nth-child(2) { animation-delay: 0.1s; }
+  .tools .tool:nth-child(3) { animation-delay: 0.15s; }
+  .tools .tool:nth-child(4) { animation-delay: 0.2s; }
+  .tools .tool:nth-child(5) { animation-delay: 0.25s; }
+  .tools .tool:nth-child(6) { animation-delay: 0.3s; }
+  .tools .tool:nth-child(7) { animation-delay: 0.35s; }
+  .tools .tool:nth-child(8) { animation-delay: 0.4s; }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .js .reveal:not(.in) { opacity: 1; transform: none; }
+    .orb, .mesh, .cursor-glow { display: none !important; }
+    .stats-row .stat-box, .tools .tool { opacity: 1; animation: none; }
+  }
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <div class="sp-particles" id="spParticles"></div>
+  <div class="splash-inner">
+    <div class="sp-ring"></div>
+    <div class="sp-ring"></div>
+    <div class="sp-ring"></div>
+    <div class="sp-e">🌊</div>
+    <div class="sp-t">المحيط العربي برو</div>
+    <div class="sp-sub">أبحر نحو التفوق — نسخة المحتوى الأسطوري</div>
+    <div class="sp-bar"><i></i></div>
+  </div>
+</div>
+<div id="scrollProgress"></div>
+<div class="ambient"></div>
+<div class="mesh"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<canvas id="particles"></canvas>
+
+<header>
+  <div class="logo"><span>🌊</span> المحيط العربي برو</div>
+  <nav>
+    <a href="#courses">المنهج</a>
+    <a href="#lectures">المحاضرات</a>
+    <a href="#dashboard">مختبر التفوق</a>
+    <a href="#quiz-section">بنك الأسئلة</a>
+    <button class="btn btn-outline btn-sm" onclick="openSearch()" title="بحث (Ctrl+K)">🔍</button>
+    <button class="btn btn-outline btn-sm" onclick="toggleTheme()" id="themeBtn">☀️ نهاري</button>
+    <button class="btn btn-primary btn-sm" onclick="openModal('authModal')">بياناتي</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <span class="badge">✨ النسخة الأسطورية — حركات وإبداع 2026</span>
+    <h1>أبحِر في <span>المحيط العربي</span><br>نحو الدرجة النهائية</h1>
+    <p>منصة ذكية متكاملة: تتبع تقدّم لحظي، إعراب تفاعلي، بطاقات استذكار متباعدة، بنك أسئلة تكيّفي، وتحليل نقاط ضعفك — كلها مجانية وعلى جهازك.</p>
+    <div class="typed" id="typed" aria-hidden="true"></div>
+    <div class="hero-actions">
+      <a href="#dashboard" class="btn btn-gold">ادخل مختبر التفوق الذكي</a>
+      <a href="#courses" class="btn btn-outline">استكشف المنهج</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><h3 id="stL">0</h3><p>درسًا</p></div>
+      <div class="stat-box"><h3 id="stQ">0</h3><p>سؤالًا بشرح</p></div>
+      <div class="stat-box"><h3 id="stCards">0</h3><p>بطاقة استذكار</p></div>
+      <div class="stat-box"><h3>مجانًا</h3><p>بدون اشتراك</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:1rem;color:var(--gold)">🧭 خريطة التفوق الجديدة</h3>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:0.8rem;font-size:0.95rem">
+      <li>✅ <strong>نظام المستويات:</strong> كل إنجاز يرفع مستواك ونقاطك.</li>
+      <li>✅ <strong>تحليل نقاط الضعف:</strong> المنصة تعرف أين تتعثر وتقترح مراجعة.</li>
+      <li>✅ <strong>بطاقات متباعدة:</strong> خوارزمية استذكار ذكية (Spaced Repetition).</li>
+      <li>✅ <strong>تحدي يومي:</strong> سؤال أو مهمة يومية + مكافأة نقاط.</li>
+      <li>✅ <strong>إنجازات وشارات:</strong> افتح شارات جديدة كلما تقدمت.</li>
+      <li>✅ <strong>نسخ احتياطي + طباعة ملخص:</strong> بياناتك ملكك.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- HOW TO START -->
+<section class="container" id="steps">
+  <div class="section-title reveal">
+    <h2>كيف تبدأ رحلة التفوق؟</h2>
+    <p>أربع خطوات بسيطة وواضحة</p>
+  </div>
+  <div class="steps">
+    <div class="card step reveal"><i>1</i><h3>سجّل بياناتك</h3><p>اكتب اسمك وصفك وحدد موعد امتحانك لتحصل على خطة يومية ذكية.</p></div>
+    <div class="card step reveal"><i>2</i><h3>ذاكر المنهج</h3><p>افتح الدرس، اقرأ القاعدة والأمثلة، ثم ضع علامة ✓ عند إنهائه.</p></div>
+    <div class="card step reveal"><i>3</i><h3>اختبر وراجع</h3><p>حل بنك الأسئلة والامتحانات المؤقتة، وراجع أخطاءك فورًا.</p></div>
+    <div class="card step reveal"><i>4</i><h3>تابع مستواك</h3><p>راقب نقاط ضعفك، افتح الشارات، والتزم بالتحدي اليومي.</p></div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="container" id="courses">
+  <div class="section-title reveal">
+    <h2>📚 منهج الثانوية العامة</h2>
+    <p>ضع علامة ✓ على كل درس تنهيه — يُحفظ تقدمك محليًا على جهازك</p>
+  </div>
+  <div class="filter-bar">
+    <button class="btn btn-primary" onclick="filterCourses('all',this)">الكل</button>
+    <button class="btn btn-outline" onclick="filterCourses('1sec',this)">الأول الثانوي</button>
+    <button class="btn btn-outline" onclick="filterCourses('2sec',this)">الثاني الثانوي</button>
+    <button class="btn btn-outline" onclick="filterCourses('3sec',this)">الثالث الثانوي</button>
+  </div>
+  <div class="courses-grid" id="coursesGrid"></div>
+  <p style="color:var(--text-muted);text-align:center;margin-top:1.3rem;font-size:.88rem">
+    بُنيت القوائم على توزيعات منشورة للمنهج المصري. قد تتغير مع نظام البكالوريا — راجع كتاب مدرستك.
+  </p>
+</section>
+
+<!-- LECTURES -->
+<section class="container" id="lectures">
+  <div class="section-title reveal">
+    <h2>🎬 المحاضرات</h2>
+    <p>شاهد الشرح داخل المنصة، وتُحفظ ملاحظاتك ومكان توقفك تلقائيًا</p>
+  </div>
+  <div style="max-width:260px;margin:0 auto 1.4rem">
+    <select id="lecGrade" aria-label="الصف">
+      <option value="all">كل الصفوف</option>
+      <option value="1sec">الصف الأول الثانوي</option>
+      <option value="2sec">الصف الثاني الثانوي</option>
+      <option value="3sec">الصف الثالث الثانوي</option>
+    </select>
+  </div>
+  <div class="courses-grid" id="lecList"></div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="container" id="dashboard">
+  <div class="card">
+    <div class="dashboard-header">
+      <div>
+        <h2>🎓 لوحة الطالب ومختبر التفوق</h2>
+        <p style="color:var(--text-muted)">مرحباً بك يا <strong id="studentNameDisplay" style="color:var(--gold)">طالب المحيط</strong>
+          <span id="levelBadge" style="margin-right:0.6rem;font-weight:800;color:var(--primary)"></span>
+        </p>
+      </div>
+      <div style="display:flex;gap:0.7rem;align-items:center;flex-wrap:wrap">
+        <input type="date" id="examDate" aria-label="موعد الامتحان" style="width:auto;margin:0">
+        <span class="countdown-pill" id="examCountdown">حدّد موعد امتحانك</span>
+        <button class="btn btn-outline btn-sm" onclick="openProfile()">👤 ملفي</button>
+        <span class="badge" style="margin:0">🔥 <span id="streak">0</span> يوم</span>
+        <span class="badge" style="margin:0">🏆 <span id="studentPoints">0</span> نقطة</span>
+      </div>
+    </div>
+
+    <!-- Level -->
+    <div style="margin-bottom:1.2rem">
+      <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:0.25rem">
+        <span>المستوى <strong id="levelNum">1</strong></span>
+        <span id="levelProgressText">0 / 200</span>
+      </div>
+      <div class="level-bar"><i id="levelBar" style="width:0%"></i></div>
+    </div>
+
+    <p id="planner" class="result-box" aria-live="polite"></p>
+
+    <!-- Daily Challenge -->
+    <div class="challenge-box" id="dailyChallenge">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem">
+        <div>
+          <strong style="color:var(--gold)">⚡ التحدي اليومي</strong>
+          <p id="challengeText" style="margin:0.3rem 0 0;font-size:0.92rem;color:var(--text-muted)">جاري التحميل...</p>
+        </div>
+        <button class="btn btn-gold btn-sm" id="challengeBtn" onclick="doDailyChallenge()">ابدأ التحدي</button>
+      </div>
+    </div>
+
+    <!-- Progress Center -->
+    <section class="upgrade-panel" aria-label="ملخص التقدم">
+      <div class="dashboard-header" style="margin-bottom:0.8rem;padding-bottom:0.7rem">
+        <div>
+          <h3>📊 مركز متابعة التقدم</h3>
+          <p class="safe-note">كل البيانات محفوظة على هذا الجهاز فقط.</p>
+        </div>
+        <label style="display:flex;align-items:center;gap:0.5rem;font-weight:700;font-size:0.9rem">
+          هدف الدروس اليومي
+          <input id="dailyGoal" type="number" min="1" max="20" value="2" style="width:70px;margin:0" aria-label="الهدف اليومي">
+        </label>
+      </div>
+      <div class="upgrade-grid">
+        <div class="upgrade-stat">
+          <strong id="overallPct">0%</strong>
+          <span>إنجاز المنهج</span>
+          <div class="meter"><i id="overallBar"></i></div>
+        </div>
+        <div class="upgrade-stat">
+          <strong id="todayCount">0 / 2</strong>
+          <span>هدف اليوم</span>
+          <div class="meter"><i id="todayBar"></i></div>
+        </div>
+        <div class="upgrade-stat">
+          <strong id="reviewCount">0</strong>
+          <span>أسئلة تحتاج مراجعة</span>
+        </div>
+        <div class="upgrade-stat">
+          <strong id="lectureCount">0%</strong>
+          <span>إكمال المحاضرات</span>
+        </div>
+      </div>
+      <div class="upgrade-actions">
+        <button class="btn btn-outline btn-sm" onclick="exportProgress()">⬇️ نسخة احتياطية</button>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('backupFile').click()">⬆️ استعادة</button>
+        <button class="btn btn-outline btn-sm" onclick="printProgress()">🖨️ طباعة ملخصي</button>
+        <button class="btn btn-outline btn-sm" onclick="resetProgress()">إعادة ضبط</button>
+      </div>
+      <input id="backupFile" type="file" accept="application/json,.json" style="display:none" aria-label="ملف النسخة">
+      <p class="safe-note">تنبيه: المنصة تعمل دون خادم. بياناتك لا تتزامن تلقائيًا بين الأجهزة.</p>
+    </section>
+
+    <!-- Smart Insights -->
+    <div id="smartInsights" style="margin-bottom:1.3rem"></div>
+
+    <!-- Tools -->
+    <div class="tools">
+      <button class="tool" onclick="openTool('tab-ai','🧩 الإعراب التفاعلي')"><span>🧩</span><b>الإعراب التفاعلي</b><small>اضغط كلمة لترى إعرابها</small></button>
+      <button class="tool" onclick="openTool('tab-dict','📖 المعجم المصغّر')"><span>📖</span><b>المعجم المصغّر</b><small>معنى · مضاد · جذر</small></button>
+      <button class="tool" onclick="openTool('tab-essay','✍️ فحص التعبير')"><span>✍️</span><b>فحص التعبير</b><small>ترقيم وإملاء شائع</small></button>
+      <button class="tool" onclick="openTool('tab-cards','🗂️ بطاقات ذكية')"><span>🗂️</span><b>بطاقات متباعدة</b><small>Spaced Repetition</small></button>
+      <button class="tool" onclick="openTool('tab-code','⏱️ مؤقت المذاكرة')"><span>⏱️</span><b>مؤقت بومودورو</b><small>25 دقيقة تركيز</small></button>
+      <button class="tool" onclick="startExam('full')"><span>📝</span><b>امتحان مؤقت</b><small>12 سؤال · 10 دقائق</small></button>
+      <button class="tool" onclick="startExam('wrong')"><span>🔁</span><b>راجع أخطائي</b><small>أسئلة أخطأت فيها</small></button>
+      <button class="tool" onclick="startExam('weak')"><span>🎯</span><b>تدريب نقاط الضعف</b><small>ركز على ضعفك</small></button>
+    </div>
+
+    <!-- Tool Panels (hidden, moved to modal) -->
+    <div id="tab-ai" class="tab-panel">
+      <h3>🧩 الإعراب التفاعلي</h3>
+      <p style="color:var(--text-muted);margin-bottom:0.8rem">اختر جملة ثم اضغط على أي كلمة:</p>
+      <select id="sampSel" onchange="showSamp()"></select>
+      <div id="sampWords" style="font-size:1.55rem;margin:0.8rem 0"></div>
+      <div id="aiResult" class="result-box" aria-live="polite">اضغط على كلمة لترى إعرابها.</div>
+    </div>
+
+    <div id="tab-dict" class="tab-panel">
+      <h3>📖 المعجم اللغوي الفوري</h3>
+      <p style="color:var(--text-muted);margin-bottom:0.8rem">ابحث عن كلمة (جرّب: السؤدد، يرنو، عزيمة، بصيرة، إباء، نفيس، حصيف، طموح، نبل، مهابة...)</p>
+      <div style="display:flex;gap:0.55rem">
+        <input type="text" id="dictInput" placeholder="اكتب الكلمة هنا..." style="margin-bottom:0">
+        <button class="btn btn-primary" onclick="lookupWord()">بحث</button>
+      </div>
+      <div id="dictResult" class="result-box" style="display:none"></div>
+    </div>
+
+    <div id="tab-essay" class="tab-panel">
+      <h3>✍️ مصحح التعبير السريع</h3>
+      <p style="color:var(--text-muted);margin-bottom:0.8rem">فحص لعدد الكلمات والترقيم وأخطاء إملائية شائعة (لا يغني عن مراجعة معلمك)</p>
+      <textarea id="essayInput" rows="5" placeholder="اكتب موضوع التعبير أو الفقرة هنا..."></textarea>
+      <button class="btn btn-gold" onclick="checkEssay()">فحص سريع</button>
+      <div id="essayResult" class="result-box" style="display:none"></div>
+    </div>
+
+    <div id="tab-cards" class="tab-panel">
+      <h3 style="text-align:center">🗂️ بطاقات الاستذكار المتباعدة</h3>
+      <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;margin-bottom:0.8rem">
+        خوارزمية ذكية: البطاقات الصعبة تظهر أكثر. قيّم نفسك بعد كل بطاقة.
+      </p>
+      <div class="flashcard-container" onclick="flipCard()">
+        <div class="flashcard" id="flashcardEl">
+          <div class="flashcard-face">
+            <span class="badge">سؤال / قاعدة</span>
+            <h3 id="cardFront" style="margin:0.6rem 0">ما إعراب الاسم الواقع بعد «لولا»؟</h3>
+            <small style="color:var(--text-muted)">اضغط لرؤية الإجابة</small>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <span class="badge">الإجابة</span>
+            <p id="cardBack" style="font-weight:800;margin:0.6rem 0">يُعرب مبتدأ مرفوعًا، وخبره محذوف وجوبًا تقديره «موجود».</p>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:1rem;display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-outline btn-sm" onclick="rateCard(0)">😕 صعبة</button>
+        <button class="btn btn-outline btn-sm" onclick="rateCard(1)">😐 متوسطة</button>
+        <button class="btn btn-gold btn-sm" onclick="rateCard(2)">😊 سهلة</button>
+      </div>
+      <p id="cardStats" style="text-align:center;color:var(--text-muted);font-size:0.85rem;margin-top:0.7rem"></p>
+    </div>
+
+    <div id="tab-code" class="tab-panel">
+      <h3>⏱️ مؤقت المذاكرة (Pomodoro)</h3>
+      <p style="color:var(--text-muted)">25 دقيقة تركيز ثم استراحة 5 دقائق.</p>
+      <div id="timerDisplay" style="font-size:2.4rem;font-weight:900;color:var(--gold);margin:0.6rem 0">25:00</div>
+      <div style="display:flex;gap:0.55rem">
+        <button class="btn btn-gold" onclick="startTimer()">بدء</button>
+        <button class="btn btn-outline" onclick="resetTimer()">إعادة ضبط</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ + ACHIEVEMENTS -->
+<section class="container" id="quiz-section">
+  <div class="two-col">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
+        <h3>🧠 بنك الأسئلة التكيّفي</h3>
+        <select id="quizBranch" onchange="loadQuiz()" style="width:auto;margin:0">
+          <option value="nahw">فرع النحو</option>
+          <option value="balagha">فرع البلاغة</option>
+          <option value="adab">فرع الأدب</option>
+        </select>
+      </div>
+      <div id="quizContainer"></div>
+      <button class="btn btn-gold" id="subBtn" style="margin-top:0.8rem" onclick="submitQuiz()">تصحيح الإجابات</button>
+      <div id="quizScoreBox" class="result-box" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:0.5rem">🏆 سجل إنجازاتك وشاراتك</h3>
+      <p style="color:var(--text-muted);font-size:0.86rem;margin-bottom:0.9rem">تُحفظ على هذا الجهاز فقط</p>
+      <div id="ach"></div>
+      <div class="ach-grid" id="badgesGrid"></div>
+      <div style="display:grid;gap:0.55rem;margin-top:1.1rem">
+        <button class="btn btn-gold" onclick="startExam('full')">⏱️ امتحان مؤقت (12 سؤال)</button>
+        <button class="btn btn-outline" onclick="startExam('wrong')">🔁 راجع أخطائي</button>
+        <button class="btn btn-outline" onclick="startExam('weak')">🎯 تدريب نقاط الضعف</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="justify-content:center;margin-bottom:0.5rem"><span>🌊</span> منصة المحيط العربي برو</div>
+  <p style="color:var(--text-muted);font-size:0.9rem">جميع الحقوق محفوظة © 2026 — بيئة تعليمية ذكية لطلاب الثانوية</p>
+  <div class="dev-badge">💻 مطور : محمد عوض</div>
+  <p class="slogan">من عقل مبدع إليك — نسخة الطفرة</p>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-label="بيانات الطالب">
+  <div class="modal-box">
+    <h3 style="margin-bottom:0.5rem">👤 بيانات الطالب</h3>
+    <p style="color:var(--text-muted);font-size:0.86rem;margin-bottom:1rem">تُحفظ على جهازك فقط ولا تُرسل لأي خادم.</p>
+    <input type="text" id="regName" placeholder="اسم الطالب">
+    <select id="regGrade">
+      <option>الصف الأول الثانوي</option>
+      <option>الصف الثاني الثانوي</option>
+      <option>الصف الثالث الثانوي</option>
+    </select>
+    <div style="display:flex;gap:0.6rem;justify-content:flex-end">
+      <button class="btn btn-outline" onclick="closeModal('authModal')">إغلاق</button>
+      <button class="btn btn-primary" onclick="saveStudent()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="examModal" role="dialog" aria-modal="true" aria-label="امتحان">
+  <div class="modal-box" style="max-width:640px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+      <h3 id="exTitle">امتحان</h3>
+      <span class="countdown-pill" id="exTimer"></span>
+    </div>
+    <div id="exBody"></div>
+    <div id="exRes" class="result-box" style="display:none"></div>
+    <div style="display:flex;gap:0.55rem;justify-content:flex-end;margin-top:1rem">
+      <button class="btn btn-outline" onclick="closeExam()">إغلاق</button>
+      <button class="btn btn-primary" id="exBtn" onclick="finishExam()">إنهاء وتصحيح</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="lessonModal" role="dialog" aria-modal="true" aria-label="درس">
+  <div class="modal-box">
+    <h3 id="lsTitle"></h3>
+    <div id="lsBody"></div>
+    <div style="display:flex;gap:0.55rem;justify-content:flex-end;margin-top:1rem">
+      <button class="btn btn-outline" onclick="closeModal('lessonModal')">إغلاق</button>
+      <button class="btn btn-primary" id="lsDone"></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="toolModal" role="dialog" aria-modal="true" aria-label="أداة">
+  <div class="modal-box tool">
+    <h3 id="toolTitle" style="margin-bottom:1rem;padding-inline-start:2.2rem"></h3>
+    <div id="toolBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="welcomeModal" role="dialog" aria-modal="true" aria-label="ترحيب">
+  <div class="modal-box" style="text-align:center">
+    <div style="font-size:3.2rem">🌊</div>
+    <h3 style="padding:0">أهلًا بك في المحيط العربي برو</h3>
+    <p style="color:var(--text-muted);margin:0.6rem 0 1rem">سجّل اسمك وصفك لتبدأ رحلة التفوق: دروس، امتحانات، شارات، وتحليل ذكي لنقاط ضعفك.</p>
+    <p style="margin-bottom:1.2rem">📘 دروس &nbsp; 📝 امتحانات &nbsp; 🏆 شارات &nbsp; 🎯 نقاط ضعف</p>
+    <button class="btn btn-gold" onclick="closeModal('welcomeModal');openModal('authModal')">سجّل ابدأ الآن</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="celebModal" role="dialog" aria-modal="true" aria-label="تهنئة">
+  <div class="modal-box" style="text-align:center">
+    <div id="celebEmo" style="font-size:3.5rem">🏆</div>
+    <h3 id="celebT" style="padding:0"></h3>
+    <p id="celebM" style="color:var(--text-muted);margin:0.6rem 0 1.2rem"></p>
+    <button class="btn btn-primary" onclick="closeModal('celebModal')">متابعة</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="vidModal" role="dialog" aria-modal="true" aria-label="محاضرة">
+  <div class="modal-box wide">
+    <h3 id="vTitle" style="margin-bottom:0.8rem"></h3>
+    <div id="vStage" class="vstage"></div>
+    <div id="vSpeed" style="margin:0.6rem 0"></div>
+    <textarea id="vNotes" rows="3" placeholder="ملاحظاتك على المحاضرة (تُحفظ على جهازك)"></textarea>
+    <div style="display:flex;gap:0.55rem;justify-content:flex-end">
+      <button class="btn btn-outline" onclick="closeModal('vidModal')">إغلاق</button>
+      <button class="btn btn-primary" id="vDone" onclick="toggleWatched()"></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="modal-box" style="max-width:560px;align-self:flex-start;margin-top:8vh">
+    <input id="sq" type="search" placeholder="ابحث عن درس أو أداة أو محاضرة..." autocomplete="off" style="margin-top:1.5rem">
+    <div id="sr"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-label="مساعدة">
+  <div class="modal-box" style="max-height:88vh;overflow:auto">
+    <h3 style="margin-bottom:0.8rem">❓ أسئلة شائعة</h3>
+    <details><summary>أين يُحفظ تقدمي؟</summary><p>على هذا الجهاز وفي هذا المتصفح فقط، ولا يُرسل لأي خادم.</p></details>
+    <details><summary>ما نظام المستويات؟</summary><p>كل نقطة تحصل عليها ترفع مستواك. كل 200 نقطة = مستوى جديد.</p></details>
+    <details><summary>كيف تعمل البطاقات المتباعدة؟</summary><p>بعد كل بطاقة قيّم صعوبتها. البطاقات الصعبة تظهر لك أكثر، والسهلة تتباعد فتراتها.</p></details>
+    <details><summary>كيف أراجع نقاط ضعفي؟</summary><p>من الأدوات اختر «تدريب نقاط الضعف» أو راقب قسم التحليل الذكي في لوحة الطالب.</p></details>
+    <details><summary>هل المنصة مجانية؟</summary><p>نعم، المحتوى الحالي مجاني بالكامل ولا يحتاج اشتراكًا.</p></details>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="profModal" role="dialog" aria-modal="true" aria-label="ملفي">
+  <div class="modal-box" style="text-align:center">
+    <h3 id="pName" style="padding:0"></h3>
+    <svg width="150" height="150" viewBox="0 0 150 150" style="margin:1rem auto;display:block" aria-hidden="true">
+      <circle cx="75" cy="75" r="62" fill="none" stroke="var(--border)" stroke-width="12"/>
+      <circle id="ring" cx="75" cy="75" r="62" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="390" stroke-dashoffset="390" transform="rotate(-90 75 75)" style="transition:stroke-dashoffset 1s ease"/>
+      <text id="ringT" x="75" y="84" text-anchor="middle" font-size="26" font-weight="800" fill="var(--text)">0%</text>
+    </svg>
+    <div id="pStats"></div>
+  </div>
+</div>
+
+<div class="fab">
+  <button id="topBtn" style="display:none" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="للأعلى">↑</button>
+  <button onclick="openModal('helpModal')" aria-label="مساعدة">❓</button>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+/* ===================== CORE UTILS ===================== */
+const $ = id => document.getElementById(id);
+const st = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const W = new Set(st.get('m_wrong', []));
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function showToast(m) {
+  const t = $('toastBox');
+  t.textContent = m;
+  t.style.display = 'block';
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.style.display = 'none', 3600);
+}
+
+/* Theme */
+const root = document.documentElement;
+function themeBtn() { $('themeBtn').textContent = root.dataset.theme === 'dark' ? '☀️ نهاري' : '🌙 ليلي'; }
+function toggleTheme() {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  st.set('m_theme', root.dataset.theme);
+  themeBtn();
+}
+root.dataset.theme = st.get('m_theme', 'dark');
+themeBtn();
+
+/* Modals */
+function openModal(id) { $(id).classList.add('open'); }
+function closeModal(id) { $(id).classList.remove('open'); }
+document.querySelectorAll('.modal-backdrop').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); }
+});
+
+/* Student */
+let S = st.get('m_student', { name: 'طالب المحيط', grade: 'الصف الأول الثانوي' });
+function showStudent() {
+  $('studentNameDisplay').textContent = S.name;
+  $('regName').value = S.name === 'طالب المحيط' ? '' : S.name;
+  $('regGrade').value = S.grade;
+}
+function saveStudent() {
+  const n = $('regName').value.trim();
+  if (!n) { showToast('⚠️ اكتب اسم الطالب'); return; }
+  S = { name: n, grade: $('regGrade').value };
+  st.set('m_student', S);
+  showStudent();
+  renderAch();
+  closeModal('authModal');
+  showToast('🎉 أهلاً بك يا ' + n);
+  addPoints(20);
+}
+
+/* ===================== CONTENT ===================== */
+const LECTURES = [
+  { g: '1sec', t: 'محاضرة عامة', title: 'محاضرة المحيط', url: 'https://youtu.be/kv_vflgsH8U' }
+];
+LECTURES.forEach((x, i) => { x.id = x.id || ('l' + i); });
+const WATCH = new Set(st.get('m_watched', []));
+
+const LES = {
+  'كان التامة والناقصة': [
+    '<strong>كان الناقصة:</strong> من النواسخ، تدخل على الجملة الاسمية فترفع المبتدأ ويُسمى اسمها وتنصب الخبر ويُسمى خبرها. مثال: كان الجوُّ صحوًا.',
+    '<strong>كان التامة:</strong> تكتفي بمرفوعها (الفاعل) ولا تحتاج إلى خبر، ومعناها «وُجد» أو «حصل» أو «حدث». مثال: «وإن كان ذو عسرة فنظرة إلى ميسرة» — ذو: فاعل.',
+    '<strong>مفتاح التمييز:</strong> إن صحّ إحلال «وُجد/حصل» محلها دون الحاجة إلى خبر فهي تامة، وإلا فهي ناقصة.',
+    '<strong>أخوات كان الناقصة:</strong> أصبح، أضحى، ظلّ، بات، صار، ليس، ما زال، ما برح، ما فتئ، ما انفكّ، مادام. تعمل عمل كان.'
+  ],
+  'كاد وأخواتها': [
+    'تُسمى أفعال المقاربة والرجاء والشروع. تدخل على الجملة الاسمية فترفع المبتدأ اسمًا لها ويكون خبرها جملة فعلية فعلها مضارع.',
+    '<strong>أفعال المقاربة:</strong> كاد، أوشك، كرب — تدل على قرب وقوع الخبر. مثال: كاد المطرُ يسقطُ.',
+    '<strong>أفعال الرجاء:</strong> عسى، حرى، اخلولق — تدل على رجاء وقوع الخبر. يقترن خبر عسى وأوشك بـ«أن» كثيرًا: عسى أن تنجحَ.',
+    '<strong>أفعال الشروع:</strong> شرع، أنشأ، طفق، جعل، أخذ، بدأ، هبّ — تدل على البدء في الفعل. مثال: شرع الطالبُ يكتبُ.'
+  ],
+  'التشبيه وأنواعه': [
+    '<strong>أركان التشبيه الأربعة:</strong> المشبه، المشبه به، أداة التشبيه (الكاف، كأنّ، مثل، شبيه)، وجه الشبه (الصفة المشتركة).',
+    '<strong>مرسل:</strong> تُذكر فيه الأداة. <strong>مؤكد:</strong> تُحذف الأداة. <strong>مجمل:</strong> يُحذف وجه الشبه. <strong>مفصل:</strong> يُذكر وجه الشبه.',
+    '<strong>التشبيه البليغ:</strong> تُحذف الأداة ووجه الشبه معًا، وهو أقوى أنواع التشبيه. مثال: العلمُ نورٌ / الجنديُّ أسدٌ.',
+    '<strong>التشبيه التمثيلي:</strong> يكون وجه الشبه فيه صورة منتزعة من عدة أشياء. يكثر في القرآن والشعر الحكمي.'
+  ],
+  'الاستعارة': [
+    'الاستعارة في أصلها تشبيه حُذف أحد طرفيه (المشبه أو المشبه به)، ولذلك تكون أبلغ من التشبيه الصريح.',
+    '<strong>الاستعارة التصريحية:</strong> يُصرَّح فيها بذكر المشبه به ويُحذف المشبه. مثال: رأيتُ أسدًا يخطب على المنبر (أي رجلًا شجاعًا).',
+    '<strong>الاستعارة المكنية:</strong> يُحذف المشبه به ويُرمز إليه بشيء من لوازمه. مثال: «واخفض لهما جناح الذل من الرحمة» — شبّه الذل بطائر له جناح.',
+    '<strong>سر جمال الاستعارة:</strong> الإيجاز، والتجسيم أو التشخيص، وقوة التأثير في النفس.'
+  ],
+  'علم البديع': [
+    '<strong>المحسنات المعنوية:</strong> الطباق (الجمع بين الشيء وضده في الكلام) مثل: الليل والنهار. والمقابلة (الإتيان بمعنيين أو أكثر ثم بما يقابلهما). والتورية.',
+    '<strong>المحسنات اللفظية:</strong> الجناس (تشابه اللفظين في النطق مع اختلاف المعنى) تام أو ناقص. والسجع (توافق الفاصلتين في الحرف الأخير) ويكثر في النثر.',
+    'عند تحليل المحسن البديعي اذكر: نوعه → الكلمتين أو العبارتين → السرّ البلاغي (توضيح المعنى / إثارة الانتباه / موسيقى اللفظ).',
+    'الطباق نوعان: إيجاب (ذكر الضدين صراحة) وسلب (إثبات أمر ونفيه).'
+  ],
+  'أسلوب التعجب': [
+    '<strong>الصيغة القياسية الأولى:</strong> ما أفعلَه! مثل: ما أجملَ السماءَ! ما أروعَ هذا المنظرَ!',
+    '<strong>الصيغة القياسية الثانية:</strong> أفعِلْ به! مثل: أجمِلْ بالسماءِ! أكرِمْ بمحمدٍ!',
+    'إعراب «ما أفعلَه»: «ما» نكرة تامة بمعنى «شيء عظيم» في محل رفع مبتدأ، و«أفعل» فعل ماض جامد، والهاء مفعول به، والجملة خبر «ما».',
+    'يُشترط في فعل التعجب أن يكون ثلاثيًا تامًا مثبتًا قابلًا للتفاوت مبنيًا للمعلوم ليس الوصف منه على أفعل.'
+  ],
+  'إعمال اسم الفاعل': [
+    'اسم الفاعل يدل على من قام بالفعل أو اتصف به. صيغته من الثلاثي على وزن «فاعل»، ومن غير الثلاثي بإبدال حرف المضارعة ميمًا مضمومة وكسر ما قبل الآخر.',
+    'يعمل اسم الفاعل عمل فعله: يرفع فاعلًا وينصب مفعولًا به إن كان متعديًا.',
+    '<strong>شروط عمله:</strong> إن كان محلّى بـ«أل» عمل بلا شرط. وإن كان مجردًا من أل عمل بشرط أن يدل على الحال أو الاستقبال وأن يعتمد على نفي أو استفهام أو مبتدأ أو موصوف.',
+    'مثال: هذا كاتبٌ واجبَه. / أمنتٍ أنتم؟ / ما ناجحٌ الكسولُ.'
+  ],
+  'إعمال صيغ المبالغة': [
+    'صيغ المبالغة تدل على كثرة وقوع الفعل والمبالغة فيه. أشهر أوزانها: فعّال، مفعال، فعول، فعيل، فَعِل.',
+    'تعمل صيغ المبالغة عمل اسم الفاعل بنفس الشروط تقريبًا.',
+    'أمثلة: اللهُ علاّمُ الغيوبِ. / أنت مناحٌ للمحتاجين. / الإنسانُ حسودٌ نعمةَ غيره.'
+  ],
+  'إعمال اسم المفعول': [
+    'اسم المفعول يدل على من وقع عليه الفعل. من الثلاثي على وزن «مفعول»، ومن غير الثلاثي على وزن مضارعه مع إبدال حرف المضارعة ميمًا مضمومة وفتح ما قبل الآخر.',
+    'يعمل عمل الفعل المبني للمجهول: يرفع نائب فاعل، وينصب المفعول الثاني إن وُجد.',
+    'مثال: الواجبُ مكتوبٌ حلُّه. / هذا مُكرَمٌ ابنُه.'
+  ],
+  'نصب الفعل المضارع': [
+    'يُنصب الفعل المضارع إذا سبقه أداة نصب: أنْ، لن، كي، حتى، لام التعليل، لام الجحود، فاء السببية، واو المعية، إذن.',
+    'علامات النصب: الفتحة الظاهرة (الصحيح الآخر)، الفتحة المقدرة (المعتل الآخر)، حذف النون (الأفعال الخمسة).',
+    'أمثلة: لن أهملَ دروسي. / جئتُ كي أتعلّمَ. / ذاكر فتنجحَ. / لا تنهَ عن خلقٍ وتأتيَ مثله.',
+    'لام الجحود تسبقها «كان» المنفية: ما كان المخلصُ ليخونَ عهدَه.'
+  ],
+  'أسلوب الاختصاص': [
+    'أسلوب الاختصاص: اسم ظاهر يأتي بعد ضمير ليبين المقصود منه ويُسمى مختصًا، ويُعرب مفعولًا به لفعل محذوف وجوبًا تقديره «أخص» أو «أعني».',
+    'صوره: أيها / أيتها + صفة. أو اسم معرف بأل. أو معرف بالإضافة.',
+    'مثال: نحن — الطلابَ — نطلب العلم. / اللهم اغفر لنا — أيها القومُ.'
+  ],
+  'أسماء الأفعال': [
+    'اسم الفعل كلمة تدل على ما يدل عليه الفعل غير أنها لا تقبل علاماته. يعمل عمل فعله.',
+    'أقسامه: مرتجل (مثل: آمين، هيهات، شتان)، ومنقول (مثل: عليك، إليك، أمامك)، ومعدول (مثل: نزالِ، حذارِ).',
+    'من حيث الزمن: اسم فعل ماض (هيهات)، ومضارع (أفّ، وَيْ)، وأمر (صه، آمين، عليك).'
+  ],
+  'لا النافية للجنس': [
+    'تعمل «لا» النافية للجنس عمل «إنّ» فتنصب المبتدأ اسمًا لها وترفع الخبر بشرط أن تكون نافية للجنس نصًا، وأن يكون اسمها نكرة متصلًا بها، وألا تُسبق بحرف جر.',
+    'اسمها يُبنى على ما يُنصب به إن كان مفردًا، ويُنصب إن كان مضافًا أو شبيهًا بالمضاف.',
+    'مثال: لا طالبَ مهملٌ. / لا طالبَ علمٍ كسولٌ. / لا خيرَ في قولٍ بلا عمل.'
+  ],
+  'التعبير الحقيقي والمجازي': [
+    'الحقيقة: استعمال اللفظ فيما وُضع له أصلًا. المجاز: استعمال اللفظ في غير ما وُضع له لعلاقة مع قرينة مانعة من إرادة المعنى الأصلي.',
+    'المجاز مرسل علاقاته متعددة: السببية، المسببية، الجزئية، الكلية، اعتبار ما كان، اعتبار ما يكون، المحلية، الحاليّة.',
+    'مثال مجاز مرسل: «يدٌ» بمعنى النعمة أو القدرة، و«عين» بمعنى الجاسوس.'
+  ],
+  'علم المعاني': [
+    'يدرس علم المعاني أحوال اللفظ العربي التي بها يطابق مقتضى الحال: الخبر والإنشاء، والتقديم والتأخير، والذكر والحذف، والقصر، والفصل والوصل.',
+    'الخبر يحتمل الصدق والكذب لذاته، والإنشاء لا يحتمل ذلك (أمر، نهي، استفهام، تمنٍّ، نداء، تعجب...).',
+    'أغراض الخبر البلاغية تخرج عن مجرد الإفادة: المدح، الذم، التحسر، الاسترحام، الفخر...'
+  ],
+  'الإيجاز والإطناب': [
+    'الإيجاز: التعبير عن المعنى الكثير باللفظ القليل مع الإبانة. نوعاه: إيجاز قصر وإيجاز حذف.',
+    'الإطناب: زيادة اللفظ على المعنى لفائدة: ذكر الخاص بعد العام، التوضيح بعد الإبهام، التكرار، الاعتراض، الإيغال...',
+    'المساواة: تكافؤ اللفظ والمعنى بلا زيادة ولا نقصان.'
+  ],
+  'الأمر والنهي': [
+    'الأمر طلب الفعل على وجه الاستعلاء. صيغه: فعل الأمر، المضارع المقترن بلام الأمر، اسم فعل الأمر، المصدر النائب عن فعل الأمر.',
+    'النهي طلب الكف عن الفعل على وجه الاستعلاء، وصيغته المضارع المقرون بـ«لا» الناهية.',
+    'قد يخرج الأمر والنهي عن معناهما الأصلي إلى معانٍ بلاغية: الدعاء، التهديد، التعجيز، التمني، النصح، التحقير...'
+  ],
+  'الاستفهام والتمني والنداء': [
+    'الاستفهام طلب العلم بشيء لم يكن معلومًا. أدواته: الهمزة، هل، مَن، ما، متى، أين، كيف، كم، أيّ...',
+    'قد يخرج الاستفهام إلى معانٍ: النفي، التقرير، التعجب، التمني، الإنكار، التشويق.',
+    'التمني طلب أمر محبوب مستحيل أو بعيد المنال بأداة مثل «ليت». النداء طلب الإقبال بحرف نداء، وقد يخرج إلى الزجر أو التحسر أو الإغراء.'
+  ],
+  'العصر الجاهلي': [
+    'يمتد تقريبًا من القرن الخامس الميلادي إلى ظهور الإسلام. اشتهر بالشعر خاصة المعلقات، وكانت القبيلة محور الحياة.',
+    'من أبرز شعرائه: امرؤ القيس، زهير بن أبي سلمى، عنترة، طرفة بن العبد، عمرو بن كلثوم، الأعشى.',
+    'خصائص الشعر الجاهلي: قوة اللفظ، صدق التصوير للبيئة، الوقوف على الأطلال، الفخر والحماسة والحكمة والغزل العذري والصريح.'
+  ],
+  'عصر صدر الإسلام': [
+    'بدأ بظهور الإسلام وأثره العميق في اللغة والأدب: تهذيب الألفاظ، السمو بالمعاني، ظهور الخطابة الدينية والسياسية.',
+    'من شعرائه: حسان بن ثابت (شاعر الرسول)، كعب بن زهير، الخنساء في رثائها.',
+    'ازدهرت الخطابة (خطب الرسول والخلفاء) والكتابة مع توسع الدولة.'
+  ],
+  'العصر الأموي': [
+    'عادت العصبية القبلية جزئيًا، ونشأ شعر النقائض (جرير والفرزدق والأخطل)، وازدهر الغزل بنوعيه العذري والصريح.',
+    'من شعراء الغزل العذري: جميل بثينة، قيس بن الملوح. ومن الصريح: عمر بن أبي ربيعة.',
+    'نمت الكتابة الإدارية مع توسع دواوين الدولة.'
+  ],
+  'المعلقات: امرؤ القيس': [
+    'امرؤ القيس بن حجر الكندي من أشهر شعراء الجاهلية، وصاحب إحدى المعلقات السبع (أو العشر).',
+    'معلقته تُفتتح بالوقوف على الأطلال: «قفا نبكِ من ذكرى حبيبٍ ومنزلِ». اشتهرت بوصف الليل والخيل والصيد والطبيعة.',
+    'يُعد رائد الصورة الشعرية الدقيقة والإطالة في الوصف الحسي.'
+  ],
+  'المدرسة الرومانتيكية': [
+    'اتجاه أدبي يهتم بالعاطفة والخيال والطبيعة والفردية، ويرفض الصنعة المتكلفة.',
+    'في الأدب العربي ظهرت عبر جماعات مثل الديوان وأبولو والمهجر، مع ميل إلى التجديد في الموضوعات والموسيقى الشعرية.',
+    'من سماتها: صدق الشعور، لغة أقرب إلى النثر أحيانًا، الاهتمام بالوحدة العضوية للقصيدة.'
+  ],
+  'مدرسة الديوان': [
+    'جماعة أدبية نقدية أسسها العقاد والمازني وشكري في أوائل القرن العشرين.',
+    'دعت إلى الوحدة العضوية للقصيدة، والصدق الشعوري، ورفض الصنعة والزخرفة المفتعلة، والتأثر بالرومانتيكية الإنجليزية.',
+    'هاجمت مدرسة الإحياء في بعض جوانب التقليد، وأسهمت في تطوير النقد الأدبي الحديث.'
+  ],
+  'مدرسة أبولو': [
+    'أسسها أحمد زكي أبو شادي سنة 1932، وضمّت شعراء مثل إبراهيم ناجي وعلي محمود طه وأبو القاسم الشابي.',
+    'اتجهت إلى الرومانتيكية والتجديد، والاهتمام بالطبيعة والعاطفة والموسيقى الهادئة.',
+    'أصدرت مجلة «أبولو» التي أسهمت في نشر الشعر الجديد.'
+  ],
+  'الصورة الشعرية': [
+    'الصورة الشعرية هي تجسيد معنوي أو حسي للمعنى بالتشبيه أو الاستعارة أو الكناية أو التجسيد والتشخيص.',
+    'تُقاس جودتها بالابتكار، والترابط مع الشعور، والقدرة على التأثير، والبعد عن التكلف.',
+    'في النقد الحديث تُدرس الصورة ضمن بنية القصيدة وعلاقتها بالرمز والإيقاع.'
+  ],
+  'إن وأخواتها': [
+    'حروف ناسخة تدخل على الجملة الاسمية فتنصب المبتدأ اسمًا لها وترفع الخبر خبرًا لها.',
+    'أخواتها: إنّ، أنّ، كأنّ، لكنّ، ليت، لعلّ. لكل منها معنى: التوكيد، التشبيه، الاستدراك، التمني، الترجي.',
+    'مثال: إنّ العلمَ نورٌ. / ليت الشبابَ يعودُ يومًا. / كأنّ القمرَ مصباحٌ.',
+    'إذا اتصلت «ما» الزائدة بإنّ وأخواتها كفّتها عن العمل غالبًا: إنما المؤمنون إخوة.'
+  ],
+  'ظن وأخواتها': [
+    'أفعال ناسخة تدخل على الجملة الاسمية فتنصب المبتدأ والخبر معًا مفعولين.',
+    'من أفعال اليقينين: رأى، علم، وجد، درى. ومن أفعال الرجحان: ظن، حسب، زعم، خال. ومن أفعال التحويل: صيّر، جعل، اتخذ.',
+    'مثال: ظننتُ الأمرَ سهلًا. / وجدتُ الصدقَ منجاةً.',
+    'قد تُلغى عن العمل إذا توسطت أو تأخرت، أو إذا سبقها نفي أو استفهام فيه إلغاء.'
+  ],
+  'جزم الفعل المضارع': [
+    'يُجزم المضارع إذا سبقه جازم: لم، لمّا، لام الأمر، لا الناهية، وأدوات الشرط الجازمة (إن، مَن، ما، مهما، متى...).',
+    'علامات الجزم: السكون (الصحيح الآخر)، حذف حرف العلة (المعتل الآخر)، حذف النون (الأفعال الخمسة).',
+    'مثال: لم يهملْ دروسه. / لا تؤخرْ عمل اليوم. / إن تدرسْ تنجحْ.',
+    'في أسلوب الشرط: فعل الشرط وجوابه مجزومان إن كانت الأداة جازمة.'
+  ],
+  'المنادى': [
+    'المنادى اسم يُطلب إقباله بحرف نداء مثل: يا، أيا، هيا، أي، الهمزة. قد يُحذف حرف النداء.',
+    'أنواع المنادى: المفرد العلم، النكرة المقصودة، النكرة غير المقصودة، المضاف، الشبيه بالمضاف.',
+    'يُبنى على ما يُرفع به إن كان مفردًا علمًا أو نكرة مقصودة: يا محمدُ، يا طالبُ. ويُنصب في الباقي: يا طالبَ علمٍ، يا حسنًا خلقُه.',
+    'أيها / أيتها: منادى مبني، والاسم بعده صفة أو بدل.'
+  ],
+  'الكناية': [
+    'الكناية لفظ أُريد به لازم معناه مع جواز إرادة المعنى الأصلي. أبلغ من التصريح في مواضع.',
+    'أقسامها: كناية عن صفة (طويل النجاد → الشجاعة)، عن موصوف (لغة الضاد → العربية)، عن نسبة.',
+    'مثال: «فلان نظيف اليد» كناية عن الأمانة. «كثير الرماد» كناية عن الكرم.',
+    'سر جمالها: الإتيان بالمعنى مصحوبًا بالدليل، وإعمال ذهن السامع.'
+  ],
+  'القصر': [
+    'القصر تخصيص أمر بآخر بطريق مخصوص. طرقه: النفي والاستثناء، إنما، العطف بـ(لا/بل/لكن)، تقديم ما حقه التأخير.',
+    'مثال: ما ناجح إلا المجتهد. / إنما النجاح بالجد. / إياك نعبد.',
+    'من حيث الطرفين: قصر صفة على موصوف، أو موصوف على صفة. ومن حيث الواقع: حقيقي وإضافي.',
+    'يفيد التوكيد والتخصيص وإبراز المعنى.'
+  ],
+  'الفصل والوصل': [
+    'الوصل عطف جملة على أخرى بالواو، والفصل ترك العطف. يُعرف مواضعهما بعلم المعاني.',
+    'من مواضع الفصل: كمال الاتصال (الثانية توكيد أو بدل من الأولى)، وكمال الانقطاع، وشبه كمال الاتصال (استئناف بياني).',
+    'من مواضع الوصل: الاتفاق في الخبرية أو الإنشائية مع وجود جامع، ودفع الإيهام.',
+    'مثال فصل: «ولم يجعل له عوجا. قيما...» — الثانية بدل أو بيان.'
+  ],
+  'الأسلوب الخبري والتوكيد': [
+    'الخبر ما يحتمل الصدق والكذب لذاته. أضربه: ابتدائي (خالي الذهن)، طلبي (متردد)، إنكاري (منكر) بحسب حال المخاطب.',
+    'من أدوات التوكيد: إنّ، أنّ، لام الابتداء، قد، نون التوكيد، القسم، ضمير الفصل، التكرار، إنما...',
+    'يخرج الخبر إلى أغراض بلاغية: المدح، الذم، التحسر، الفخر، الاسترحام، الإرشاد.',
+    'مطابقة الكلام لمقتضى الحال أساس البلاغة.'
+  ],
+  'مدرسة الإحياء والبعث': [
+    'اتجاه شعري حديث بدأ مع البارودي وأكمله شوقي وحافظ وإسماعيل صبري وغيرهم.',
+    'أحيا أساليب الشعر العباسي والأندلسي في الوزن والقافية والجزالة، مع معالجة موضوعات معاصرة.',
+    'من خصائصه: المحافظة على عمود الشعر، قوة البيان، المساس بالقضايا الوطنية والاجتماعية أحيانًا.',
+    'يُعد حلقة وصل بين التراث والتجديد اللاحق (الديوان، أبولو، المهجر).'
+  ],
+  'أدب المهجر': [
+    'أدب العرب الذين هاجروا إلى الأمريكتين أواخر القرن 19 وأوائل 20. من رموزه: جبران، ميخائيل نعيمة، إيليا أبو ماضي، نسيب عريضة.',
+    'اتسم بالتأمل، والنزعة الإنسانية، والثورة على الجمود، والميل الرومانتيكي، وسهولة اللغة نسبيًا.',
+    'الرابطة القلمية في نيويورك والعصبة الأندلسية في البرازيل من أبرز تجمعاتهم.',
+    'أثروا بقوة في حركة التجديد في الشعر والنثر العربيين.'
+  ],
+  'الشعر الحر': [
+    'قصيدة التفعيلة: تتحرر من نظام الشطرين المتساويين ووحدة القافية، مع الالتزام بالتفعيلة.',
+    'من رواده في العربية: نازك الملائكة، بدر شاكر السياب، عبد الوهاب البياتي، صلاح عبد الصبور.',
+    'يتيح تدفقًا شعوريًا أوضح ومرونة في البناء الموسيقي مع الحفاظ على إيقاع التفعيلة.',
+    'يختلف عن قصيدة النثر التي قد تتخلى عن التفعيلة أيضًا.'
+  ],
+  'العدد وتمييزه': [
+    'العدد من 1–2 يوافق المعدود تذكيرًا وتأنيثًا. من 3–10 يخالفه. 11–12 جزءاه وفق قواعد خاصة. 13–19 العدد الأول يخالف والثاني يوافق.',
+    'ألفاظ العقود (20–90) لا تتغير مع المعدود، والتمييز مفرد منصوب. المئات والألوف لها أحكامها.',
+    'مثال: ثلاثة كتبٍ، خمسُ طالباتٍ، أحد عشر رجلًا، ثلاثون قلمًا.',
+    'تمييز العدد يُعرب حسب قاعدة كل فئة: مجرور أو منصوب مفرد/جمع.'
+  ],
+  'إعراب الاسم': [
+    'يرفع الاسم بالضمة أو الألف (مثنى) أو الواو (جمع مذكر سالم وأسماء خمسة).',
+    'يُنصب بالفتحة أو الياء (مثنى وجمع مذكر) أو الألف (أسماء خمسة) أو الكسرة (جمع مؤنث سالم).',
+    'يُجر بالكسرة أو الياء (مثنى وجمع مذكر وأسماء خمسة) أو الفتحة (الممنوع من الصرف).',
+    'الممنوع من الصرف يُجر بالفتحة ما لم يُضف أو يُسبق بأل.'
+  ],
+  'إعراب الفعل': [
+    'الماضي مبني دائمًا (على الفتح أو السكون أو الضم). الأمر مبني (على السكون أو حذف حرف العلة أو حذف النون).',
+    'المضارع معرب إن لم يتصل بنون النسوة أو نون التوكيد مباشرة: رفع ونصب وجزم.',
+    'علامات رفع المضارع: الضمة، ثبوت النون. النصب: الفتحة، حذف النون. الجزم: السكون، حذف حرف العلة، حذف النون.',
+    'الأفعال الخمسة: كل مضارع اتصل به ألف الاثنين أو واو الجماعة أو ياء المخاطبة.'
+  ],
+  'الغزل في العصر العباسي': [
+    'تنوّع الغزل بين عذري يميل إلى العفة، وصريح يصف المحاسن الحسية، مع تأثير الحضارة والترف.',
+    'من أشهر الشعراء: بشار بن برد، أبو نواس (مع الخمريات)، العباس بن الأحنف (غزل رقيق).',
+    'ظهر أيضًا الغزل بالمذكر في بعض الأوساط، وهو ظاهرة أدبية مرتبطة بسياق العصر.',
+    'اللغة ازدادت سلاسة والصورة ازدادت تأنقًا مقارنة بالجاهلي.'
+  ],
+  'الأدب الأندلسي': [
+    'أدب العرب في الأندلس (إسبانيا والبرتغال). امتزج فيه الطابع المشرقي بالطبيعة الأندلسية والموسيقى.',
+    'من فنونه المميزة: الموشحات والزجل. ومن أعلامه: ابن زيدون، ولادة، ابن خفاجة، ابن عبد ربه.',
+    'كثر وصف الطبيعة والحدائق والأنهار، وظهرت رقة العاطفة في الغزل والرثاء.',
+    'شكل جسرًا حضاريًا بين الشرق والغرب في الفكر والأدب.'
+  ],
+  'النثر الجاهلي': [
+    'شمل الخطب، والوصايا، والأمثال، وسجع الكهان، وبعض القصص والأخبار.',
+    'الخطابة كانت بارزة في المحافل والمفاخرات وإصلاح ذات البين والحرب.',
+    'الأمثال مرآة حكمة العرب وخبراتهم، والإيجاز سمتها الأبرز.',
+    'النصوص الجاهلية النثرية وصلت مشافهة ودُوّنت لاحقًا في العصر الإسلامي.'
+  ],
+  'الخطابة في صدر الإسلام': [
+    'ارتقت الخطابة مع الإسلام: خطب الرسول ﷺ والخلفاء في الجمعة والجهاد والسياسة والوعظ.',
+    'من أشهرها: خطبة حجة الوداع، وخطب أبي بكر وعمر وعلي رضي الله عنهم.',
+    'اتسمت بالوضوح، وقوة الحجة، والاستشهاد بالقرآن، والبعد عن سجع الكهان المتكلف.',
+    'أصبحت أداة حكم وتعليم وتعبئة إلى جانب الشعر.'
+  ],
+  'تدريبات بلاغية': [
+    'عند تحليل صورة بيانية: حدد النوع (تشبيه/استعارة/كناية/مجاز مرسل) → الطرفين → السر البلاغي.',
+    'عند تحليل محسن بديعي: النوع → موضع الكلمتين → الأثر (توضيح، تحسين لفظ، إثارة).',
+    'لاحظ خروج الأساليب عن معناها الأصلي: أمر للدعاء أو التهديد، استفهام للنفي أو التقرير.',
+    'اربط التحليل بسياق النص وشعور قائله حتى لا يكون التحليل آليًا جافًا.'
+  ],
+  'تدريبات نحوية شاملة': [
+    'راجع النواسخ (كان وأخواتها، إن وأخواتها، ظن وأخواتها) وأفعال المقاربة والشروع والرجاء.',
+    'أتقن نصب المضارع وجزمه ورفع الأفعال الخمسة وإعراب الاسم في جميع حالاته.',
+    'درّب نفسك على الأساليب: التعجب، الاختصاص، الإغراء والتحذير، النداء، لا النافية للجنس.',
+    'حل نماذج إعراب كاملة لجمل من نصوص أدبية وامتحانات سابقة.'
+  ],
+  'مراجعة نحو شاملة': [
+    'خريطة سريعة: مرفوعات (فاعل، نائب، مبتدأ، خبر، اسم كان، خبر إن...) منصوبات (مفاعيل، حال، تمييز، مستثنى...) مجرورات (حرف جر، إضافة).',
+    'ركّز على المواطن التي تكثر فيها الأخطاء: اسم لا، المنادى، العدد، الأفعال الخمسة، التوابع.',
+    'اربط كل قاعدة بمثال امتحاني محلولة خطواته.'
+  ],
+  'مراجعة بلاغة شاملة': [
+    'الصور: تشبيه بأنواعه، استعارة تصريحية/مكنية، كناية، مجاز مرسل بعلاقاته.',
+    'المحسنات: طباق، مقابلة، جناس، سجع، تورية إن وردت.',
+    'الأساليب والمعاني: خبر وأغراضه، إنشاء (أمر، نهي، استفهام، تمن، نداء) وخروجها البلاغي، قصر، إيجاز وإطناب.',
+    'تمرّن على نص كامل تستخرج منه أكبر عدد من الظواهر مع التعليل.'
+  ],
+  'مراجعة أدب شاملة': [
+    'الجاهلي → صدر الإسلام → أموي → عباسي → أندلسي → إحياء → ديوان → أبولو → مهجر → شعر حر.',
+    'لكل مرحلة: أبرز الأعلام + سمتان فنيتان + غرض شعري سائد.',
+    'اربط النصوص المقررة بخصائص بيئتها ومدرستها.',
+    'احفظ شواهد قصيرة مميزة تساعدك في السؤال المقالي.'
+  ]
+};
+
+const RAW = {
+  '1sec': ['الصف الأول الثانوي', 'الأدب|العصر الجاهلي,عصر صدر الإسلام,العصر الأموي,النثر الجاهلي,الخطابة في صدر الإسلام;البلاغة|التعبير الحقيقي والمجازي,التشبيه وأنواعه,الاستعارة,علم البديع,علم المعاني,الكناية;النحو|كان التامة والناقصة,كاد وأخواتها,إعمال اسم الفاعل,إعمال صيغ المبالغة,إعمال اسم المفعول,إن وأخواتها,ظن وأخواتها;القصة والقراءة|القصة المقررة,النص المتحرر,تدريبات قراءة'],
+  '2sec': ['الصف الثاني الثانوي', 'الأدب والنصوص|المعلقات: امرؤ القيس,الغزل في العصر العباسي,الأدب الأندلسي,المدرسة الرومانتيكية,الشعر الوطني وفن المقال,مدرسة الإحياء والبعث;البلاغة|الإيجاز والإطناب,الأمر والنهي,الاستفهام والتمني والنداء,الأسلوب الخبري والتوكيد,القصر,الفصل والوصل;النحو|نصب الفعل المضارع,جزم الفعل المضارع,أسلوب التعجب,أسلوب الاختصاص,أسماء الأفعال,لا النافية للجنس,المنادى;القصة والقراءة|القصة المقررة,نص القراءة,تدريبات نصوص'],
+  '3sec': ['الصف الثالث الثانوي', 'الأدب والنصوص|مدرسة الديوان,مدرسة أبولو,أدب المهجر,الشعر الحر,النص المتحرر;البلاغة|الصورة الشعرية,تدريبات بلاغية,المحسنات البديعية مراجعة,البلاغة التطبيقية;النحو|إعراب الاسم,إعراب الفعل,تدريبات نحوية شاملة,العدد وتمييزه,أساليب نحوية متقدمة;القصة والقراءة|القصة المقررة,القراءة المتحررة,تحليل نص;المراجعة|نماذج امتحانات سنوات سابقة,مراجعة نحو شاملة,مراجعة بلاغة شاملة,مراجعة أدب شاملة']
+};
+
+const done = new Set(st.get('m_done', []));
+let total = 0;
+
+/* Build courses */
+$('coursesGrid').innerHTML = Object.entries(RAW).map(([g, [name, txt]]) => {
+  const subs = txt.split(';').map(x => { const [a, b] = x.split('|'); return [a, b.split(',')]; });
+  const n = subs.reduce((t, x) => t + x[1].length, 0);
+  total += n;
+  return `<div class="card course-card" data-grade="${g}" data-n="${n}" style="display:flex">
+    <div>
+      <span class="course-tag">${name}</span>
+      <div class="pc"></div>
+      <div class="bar"><i></i></div>
+      ${subs.map(([a, l]) => `<h4>${a}</h4>` + l.map(t =>
+        `<label${done.has(g + '|' + t) ? ' class="on"' : ''}>
+          <input type="checkbox" data-k="${g}|${t}"${done.has(g + '|' + t) ? ' checked' : ''}>
+          ${t}
+          ${LES[t] ? ` <button type="button" class="lbtn" data-k="${g}|${t}">📖</button>` : ''}
+          ${LECTURES.some(l => l.g === g && l.t === t) ? ` <button type="button" class="lbtn" data-v="${g}|${t}">🎬</button>` : ''}
+        </label>`
+      ).join('')).join('')}
+    </div>
+  </div>`;
+}).join('');
+
+function prog() {
+  document.querySelectorAll('.course-card').forEach(c => {
+    const g = c.dataset.grade, n = +c.dataset.n;
+    const k = [...done].filter(x => x.startsWith(g + '|')).length;
+    c.querySelector('.pc').textContent = 'أنجزت ' + k + ' من ' + n;
+    c.querySelector('.bar i').style.width = (100 * k / n) + '%';
+  });
+  renderAch();
+  refreshUpgradePanel();
+  updateLevelUI();
+}
+
+$('coursesGrid').addEventListener('click', e => {
+  const b = e.target.closest('.lbtn');
+  if (!b) return;
+  if (b.dataset.v) {
+    const [g, t] = b.dataset.v.split('|');
+    openVideo(LECTURES.findIndex(l => l.g === g && l.t === t));
+  } else openLesson(b.dataset.k);
+});
+
+$('coursesGrid').addEventListener('change', e => {
+  const i = e.target;
+  if (i.type !== 'checkbox') return;
+  if (i.checked) {
+    done.add(i.dataset.k);
+    markStudyActivity();
+    recordTodayLesson();
+    addPoints(15);
+  } else done.delete(i.dataset.k);
+  i.parentElement.classList.toggle('on', i.checked);
+  st.set('m_done', [...done]);
+  prog();
+  const c = i.closest('.course-card');
+  if (i.checked && c && [...done].filter(x => x.startsWith(c.dataset.grade + '|')).length === +c.dataset.n) {
+    celebrate('🎓', 'أنهيت منهج الصف!', 'أحسنت! انتقل الآن للمراجعة والامتحانات.');
+    unlockBadge('grade_complete');
+  }
+});
+
+/* ===================== I'RAB ===================== */
+const SAMP = [
+  [['قَرَأَ', 'فعل ماضٍ مبني على الفتح.'], ['الطَّالِبُ', 'فاعل مرفوع وعلامة رفعه الضمة الظاهرة.'], ['الدَّرْسَ', 'مفعول به منصوب وعلامة نصبه الفتحة الظاهرة.']],
+  [['إِنَّ', 'حرف توكيد ونصب مبني على الفتح.'], ['العِلْمَ', 'اسم إنّ منصوب وعلامة نصبه الفتحة الظاهرة.'], ['نُورٌ', 'خبر إنّ مرفوع وعلامة رفعه الضمة الظاهرة.']],
+  [['كَانَ', 'فعل ماضٍ ناقص مبني على الفتح.'], ['الجَوُّ', 'اسم كان مرفوع وعلامة رفعه الضمة الظاهرة.'], ['جَمِيلًا', 'خبر كان منصوب وعلامة نصبه الفتحة الظاهرة.']],
+  [['لَوْلَا', 'حرف امتناع لوجود مبني على السكون.'], ['العِلْمُ', 'مبتدأ مرفوع بالضمة، وخبره محذوف وجوبًا تقديره موجود.'], ['لَانْتَشَرَ', 'اللام واقعة في جواب لولا، وانتشر فعل ماضٍ مبني على الفتح.'], ['الجَهْلُ', 'فاعل مرفوع وعلامة رفعه الضمة الظاهرة.']],
+  [['يَكَادُ', 'فعل مضارع من أفعال المقاربة مرفوع بالضمة.'], ['القَلْبُ', 'اسم كاد مرفوع وعلامة رفعه الضمة.'], ['يَذُوبُ', 'فعل مضارع، والجملة الفعلية في محل نصب خبر كاد.']],
+  [['لَنْ', 'حرف نصب ونفي واستقبال مبني على السكون.'], ['يَخِيبَ', 'فعل مضارع منصوب بلن وعلامة نصبه الفتحة.'], ['الْمُجْتَهِدُ', 'فاعل مرفوع وعلامة رفعه الضمة الظاهرة.']],
+  [['مَا', 'نكرة تامة بمعنى شيء عظيم في محل رفع مبتدأ.'], ['أَجْمَلَ', 'فعل ماضٍ جامد لإنشاء التعجب مبني على الفتح.'], ['السَّمَاءَ', 'مفعول به منصوب وعلامة نصبه الفتحة.']],
+  [['لَا', 'نافية للجنس تعمل عمل إنّ.'], ['طَالِبَ', 'اسم لا مبني على الفتح في محل نصب.'], ['مُهْمِلٌ', 'خبر لا مرفوع وعلامة رفعه الضمة.']],
+  [['عَسَى', 'فعل ماضٍ جامد من أفعال الرجاء.'], ['أَنْ', 'حرف مصدري ونصب.'], ['تَنْجَحَ', 'فعل مضارع منصوب بأن، والمصدر المؤول في محل نصب خبر عسى.']],
+  [['نَحْنُ', 'ضمير منفصل مبني في محل رفع مبتدأ.'], ['الطُّلَّابَ', 'مفعول به لفعل محذوف وجوبًا تقديره أخصّ (أسلوب اختصاص).'], ['نُحِبُّ', 'فعل مضارع مرفوع، والفاعل مستتر، والجملة خبر.'], ['الْعِلْمَ', 'مفعول به منصوب.']],
+  [['لَمْ', 'حرف نفي وجزم وقلب.'], ['يُهْمِلْ', 'فعل مضارع مجزوم وعلامة جزمه السكون.'], ['الطَّالِبُ', 'فاعل مرفوع.'], ['وَاجِبَهُ', 'مفعول به منصوب، والهاء مضاف إليه.']],
+  [['يَا', 'حرف نداء.'], ['مُحَمَّدُ', 'منادى مفرد علم مبني على الضم في محل نصب.'], ['أَقْبِلْ', 'فعل أمر مبني على السكون، والفاعل مستتر.']],
+  [['ظَنَنْتُ', 'فعل ماضٍ ناسخ، والتاء فاعل.'], ['الْأَمْرَ', 'مفعول به أول منصوب.'], ['سَهْلًا', 'مفعول به ثانٍ منصوب.']],
+  [['إِنْ', 'حرف شرط جازم.'], ['تَجْتَهِدْ', 'فعل مضارع مجزوم فعل الشرط.'], ['تَنْجَحْ', 'فعل مضارع مجزوم جواب الشرط.']],
+  [['مَا', 'حرف نفي.'], ['كَانَ', 'فعل ماضٍ ناقص.'], ['الْمُخْلِصُ', 'اسم كان مرفوع.'], ['لِيَخُونَ', 'اللام لام الجحود، ويخون مضارع منصوب بأن مضمرة.']],
+  [['كَأَنَّ', 'حرف تشبيه ونصب.'], ['الْقَمَرَ', 'اسم كأن منصوب.'], ['مِصْبَاحٌ', 'خبر كأن مرفوع.']]
+];
+$('sampSel').innerHTML = SAMP.map((x, i) => `<option value="${i}">${x.map(w => w[0]).join(' ')}</option>`).join('');
+function showSamp() {
+  const a = SAMP[+$('sampSel').value];
+  $('aiResult').textContent = 'اضغط على كلمة.';
+  const box = $('sampWords');
+  box.innerHTML = '';
+  box.className = 'samp';
+  a.forEach(([x, p]) => {
+    const b = document.createElement('button');
+    b.textContent = x;
+    b.style.cssText = 'font:inherit;background:none;border:0;border-bottom:3px dashed var(--text-muted);color:var(--text);margin:.2rem .45rem;cursor:pointer;font-size:1.15em';
+    b.onclick = () => {
+      box.querySelectorAll('button').forEach(y => y.style.background = '');
+      b.style.background = 'var(--gold)';
+      b.style.color = '#111';
+      b.style.borderBottomStyle = 'solid';
+      $('aiResult').textContent = x + ': ' + p;
+    };
+    box.appendChild(b);
+  });
+}
+
+/* ===================== DICTIONARY ===================== */
+const DICT = {
+  'سؤدد': ['المجد والشرف والسيادة', 'الضعة والهوان', 'س و د'],
+  'يرنو': ['يديم النظر إلى الشيء', 'يعرض عنه', 'ر ن و'],
+  'جلي': ['واضح وظاهر', 'غامض وخفي', 'ج ل و'],
+  'شتات': ['تفرّق وتباعد', 'اجتماع وألفة', 'ش ت ت'],
+  'وجل': ['خوف وفزع', 'طمأنينة وأمان', 'و ج ل'],
+  'اناة': ['تمهّل وتؤدة', 'عجلة وتسرّع', 'أ ن ي'],
+  'وفير': ['كثير غزير', 'قليل شحيح', 'و ف ر'],
+  'فطنة': ['ذكاء وسرعة فهم', 'غباء وبلادة', 'ف ط ن'],
+  'يسبر': ['يختبر ويقيس عمق الشيء', 'يترك دون فحص', 'س ب ر'],
+  'يرفل': ['يتبختر في مشيته أو يجرّ ثوبه', 'يمشي متواضعًا', 'ر ف ل'],
+  'شموخ': ['ارتفاع وعزة', 'ذل وانكسار', 'ش م خ'],
+  'صمد': ['ثبت وقاوم', 'انهزم وفرّ', 'ص م د'],
+  'نصير': ['معين ومؤيد', 'عدو ومخذول', 'ن ص ر'],
+  'دؤوب': ['مجتهد مستمر', 'كسول متهاون', 'د أ ب'],
+  'مهابة': ['وقار ورهبة تفرض الاحترام', 'استخفاف وهوان', 'ه ي ب'],
+  'سنا': ['ضوء ساطع وبرق', 'ظلام دامس', 'س ن و'],
+  'يذود': ['يدافع ويبعد', 'يسلّم ويتخلى', 'ذ و د'],
+  'قاسٍ': ['شديد صلب', 'لين ضعيف', 'ق س و'],
+  'عزيمة': ['إرادة قوية وقرار ثابت', 'تردد وتراجع', 'ع ز م'],
+  'بصيرة': ['قوة إدراك وفهم عميق', 'عمى وغفلة', 'ب ص ر'],
+  'سماحة': ['كرم ولين وسهولة', 'بخل وتشدد', 'س م ح'],
+  'إباء': ['رفض للضيم وعزة نفس', 'خضوع وذل', 'أ ب ي'],
+  'نفيس': ['ثمين وغالٍ', 'رخيص وتافه', 'ن ف س'],
+  'حصيف': ['عاقل راجح الرأي', 'طائش أحمق', 'ح ص ف'],
+  'يؤوب': ['يرجع ويعود', 'يرحل ويغادر', 'أ و ب'],
+  'رصين': ['رزين محكم', 'خاوي مضطرب', 'ر ص ن'],
+  'سخي': ['كريم جواد', 'بخيل شحيح', 'س خ و'],
+  'يضفي': ['يعطي ويمنح صفة أو جمالًا', 'ينزع ويجرد', 'ض ف و'],
+  'مرام': ['مطلب وغاية يُسعى إليها', 'يأس وترك', 'ر و م'],
+  'كئيب': ['حزين مظلم', 'مبهج مشرق', 'ك ئ ب'],
+  'يشيد': ['يمدح ويبني', 'يهدم ويذم', 'ش ي د'],
+  'طموح': ['راغب في المعالي', 'قانع خامل', 'ط م ح'],
+  'عابق': ['منتشر الرائحة الطيبة', 'نتن منتن', 'ع ب ق'],
+  'يجوب': ['يقطع ويتنقل في المكان', 'يبقى ثابتًا', 'ج و ب'],
+  'مفعم': ['ممتلئ ومشحون', 'فارغ خاوٍ', 'ف ع م'],
+  'يتكئ': ['يعتمد ويسند', 'يستقل بنفسه', 'و ك ا'],
+  'سرب': ['جماعة من الطير أو غيره', 'فرد واحد', 'س ر ب'],
+  'يهوي': ['يسقط أو يحب بشدة', 'يرتفع أو يكره', 'ه و ي'],
+  'صريح': ['واضح لا لبس فيه', 'غامض موارب', 'ص ر ح'],
+  'يُعلي': ['يرفع ويُسمّي قدرًا', 'يُذل ويُخفض', 'ع ل و'],
+  'نبل': ['شرف وكرم أخلاق', 'لؤم وخسة', 'ن ب ل'],
+  'يفتخر': ['يعتز ويتمدح', 'يخجل ويتواضع مذلة', 'ف خ ر'],
+  'يسمو': ['يرتفع ويعظم', 'ينحط ويهبط', 'س م و'],
+  'رائد': ['متقدم يسبق غيره', 'تابع متأخر', 'ر و د'],
+  'صاغ': ['شكّل وصنع بإحكام', 'هدم وأفسد', 'ص و غ'],
+  'م<{': ['خطأ'],
+  'مكين': ['ذو مكانة ثابتة', 'ضعيف المكانة', 'م ك ن'],
+  'يذبل': ['يذوي ويضعف', 'ينضر وينتعش', 'ذ ب ل'],
+  'غمر': ['غطى وملأ بكثرة', 'نضب وقلّ', 'غ م ر'],
+  'شغف': ['حب شديد', 'بغض ونفور', 'ش غ ف'],
+  'يصدح': ['يرفع صوته بالغناء', 'يصمت', 'ص د ح'],
+  'موئل': ['ملجأ ومكان رجوع', 'مكان طرد', 'و ا ل'],
+  'قنوط': ['يأس شديد', 'أمل ورجاء', 'ق ن ط'],
+  'يجلو': ['يكشف ويوضح', 'يخفي ويستر', 'ج ل و'],
+  'سحيق': ['بعيد غائر', 'قريب دانٍ', 'س ح ق'],
+  'يتباهى': ['يفتخر ويظهر الزهو', 'يتواضع', 'ب ه و'],
+  'ضمأ': ['عطش شديد', 'ري وارتواء', 'ظ م ا'],
+  'ظمأ': ['عطش', 'ري', 'ظ م ا'],
+  'يُثري': ['يغني ويزيد قيمة', 'يفقر وينقص', 'ث ر و'],
+  'باذخ': ['عظيم فخم', 'حقير متواضع البناء', 'ب ذ خ'],
+  'يقتفي': ['يتتبع الأثر', 'يهجر ويبتعد', 'ق ف و'],
+  'نَشْوة': ['انتعاش وفرح شديد', 'خمول وكآبة', 'ن ش و'],
+  'يُشرق': ['يضيء ويضيء وجهه فرحًا', 'يظلم ويعبس', 'ش ر ق'],
+  'متاهة': ['موضع تيه وضياع', 'طريق واضح', 'ت ي ه'],
+  'يُحصّن': ['يقوّي ويحمي', 'يضعف ويكشف', 'ح ص ن'],
+  'رويدًا': ['ببطء وتمهل', 'بسرعة وعجلة', 'ر و د'],
+  'شاقّ': ['صعب مرهق', 'سهل مريح', 'ش ق ق'],
+  'يُدوي': ['يُحدث صوتًا قويًا', 'يهمس بصمت', 'د و ي'],
+  'صفوة': ['خيار الشيء وأفضله', 'أردأ الشيء', 'ص ف و'],
+  'يَغْدو': ['يصبح أو يذهب في الصباح', 'يروح مساءً', 'غ د و'],
+  'مَلاذ': ['ملجأ يحتمي به', 'مكان خطر', 'ل و ذ'],
+  'يَرْنو': ['يديم النظر', 'يعرض ببصره', 'ر ن و']
+};
+delete DICT['م<{'];
+const norm = w => w.replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/^ال/, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').trim();
+function lookupWord() {
+  const w = $('dictInput').value.trim(), b = $('dictResult');
+  if (!w) { showToast('⚠️ أدخل كلمة للبحث'); return; }
+  const e = DICT[norm(w)];
+  b.replaceChildren();
+  const add = (tag, txt) => { const el = document.createElement(tag); el.textContent = txt; b.appendChild(el); return el; };
+  if (e) {
+    const h = add('h4', '📖 «' + w + '»');
+    h.style.cssText = 'color:var(--gold);margin-bottom:.5rem';
+    add('p', 'المعنى: ' + e[0]);
+    add('p', 'المضاد: ' + e[1]);
+    add('p', 'الجذر: (' + e[2] + ')');
+  } else {
+    add('p', 'لم أجد «' + w + '» في المعجم المصغّر (حالياً ' + Object.keys(DICT).length + ' كلمة). جرّب كلمات أخرى أو اقترح إضافة.');
+  }
+  b.style.display = 'block';
+}
+
+/* ===================== ESSAY ===================== */
+function checkEssay() {
+  const t = $('essayInput').value.trim(), b = $('essayResult');
+  if (!t) { showToast('⚠️ اكتب فقرة للفحص'); return; }
+  const ws = t.split(/\s+/).map(w => w.replace(/[،.؟!:؛"«»]/g, '')).filter(Boolean);
+  const n = [];
+  if (ws.length < 40) n.push('الفقرة قصيرة نسبيًا؛ وسّع أفكارك بأمثلة وشواهد.');
+  if (!/[،.؟!]/.test(t)) n.push('لا توجد علامات ترقيم كافية؛ استخدم الفاصلة والنقطة وعلامة الاستفهام.');
+  const fix = { الى: 'إلى', هاذا: 'هذا', لاكن: 'لكن', اذا: 'إذا', انا: 'أنا', او: 'أو', هى: 'هي', فى: 'في', ذالك: 'ذلك' };
+  [...new Set(ws.filter(w => fix[w]))].forEach(w => n.push('الصواب «' + fix[w] + '» بدل «' + w + '»'));
+  const c = {};
+  ws.forEach(w => { if (w.length > 3) c[w] = (c[w] || 0) + 1; });
+  Object.entries(c).filter(x => x[1] > 4).forEach(x => n.push('كلمة «' + x[0] + '» تكررت ' + x[1] + ' مرات؛ نوّع ألفاظك.'));
+  if (!n.length) n.push('لا ملاحظات كبيرة في هذا الفحص السريع. اعرض موضوعك على معلمك للتقييم الكامل.');
+  b.replaceChildren();
+  const p = document.createElement('p');
+  p.innerHTML = '<strong>عدد الكلمات:</strong> ' + ws.length;
+  b.appendChild(p);
+  const ul = document.createElement('ul');
+  ul.style.cssText = 'margin-right:1.2rem;margin-top:.4rem';
+  n.forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
+  b.appendChild(ul);
+  b.style.display = 'block';
+}
+
+/* ===================== SPACED REPETITION CARDS ===================== */
+const CARDS_DATA = [
+  { q: 'ما إعراب الاسم الواقع بعد «لولا»؟', a: 'مبتدأ مرفوع، وخبره محذوف وجوبًا تقديره «موجود».' },
+  { q: 'ما أفعال المقاربة؟', a: 'كاد وأوشك وكرب.' },
+  { q: 'ما نوعا الاستعارة؟', a: 'تصريحية: يُذكر المشبه به. ومكنية: يُحذف المشبه به ويبقى لازمه.' },
+  { q: 'ما الطباق؟', a: 'الجمع بين الشيء وضده، مثل: الليل والنهار.' },
+  { q: 'ما الجناس؟', a: 'تشابه لفظين في النطق مع اختلاف المعنى.' },
+  { q: 'ماذا تعمل «إنّ» في الجملة الاسمية؟', a: 'تنصب المبتدأ اسمًا لها وترفع الخبر خبرًا لها.' },
+  { q: 'ما المفعول لأجله؟', a: 'مصدر منصوب يبين سبب وقوع الفعل ويجيب عن «لماذا؟».' },
+  { q: 'كيف يُبنى المنادى المفرد العلم؟', a: 'على ما يُرفع به، مثل: يا محمدُ.' },
+  { q: 'ما الفرق بين كان التامة والناقصة؟', a: 'التامة تكتفي بفاعل (بمعنى وُجد)، والناقصة تحتاج اسمًا وخبرًا.' },
+  { q: 'ما أركان التشبيه؟', a: 'المشبه، المشبه به، الأداة، وجه الشبه.' },
+  { q: 'متى يُنصب الفعل المضارع؟', a: 'إذا سبقه ناصب مثل: أنْ، لن، كي، حتى، لام التعليل، فاء السببية...' },
+  { q: 'ما صيغتا التعجب القياسيتان؟', a: 'ما أفعلَه! وأفعِلْ به!' },
+  { q: 'ما أفعال الرجاء؟', a: 'عسى وحرى واخلولق.' },
+  { q: 'ما أفعال الشروع؟ اذكر أربعة.', a: 'شرع، طفق، جعل، أخذ، بدأ، أنشأ، هبّ...' },
+  { q: 'ما التشبيه البليغ؟', a: 'تشبيه حُذفت منه الأداة ووجه الشبه معًا، مثل: العلم نور.' },
+  { q: 'ما الكناية؟', a: 'لفظ أُريد به لازم معناه مع جواز إرادة المعنى الأصلي، مثل: كثير الرماد → كريم.' },
+  { q: 'ما شروط عمل «لا» النافية للجنس؟', a: 'أن تكون نافية للجنس، واسمها نكرة متصل بها، وألا تُسبق بحرف جر.' },
+  { q: 'ما أسلوب الاختصاص؟', a: 'اسم ظاهر بعد ضمير لبيان المقصود، يُعرب مفعولًا به لفعل محذوف وجوبًا (أخص/أعني).' },
+  { q: 'علامَ يُبنى اسم الفعل؟', a: 'يُبنى على ما سُمع عليه، ويعمل عمل فعله دون قبول علاماته.' },
+  { q: 'ما الفرق بين الجناس التام والناقص؟', a: 'التام: اتفاق اللفظين في الحروف والترتيب والضبط. الناقص: اختلاف في شيء من ذلك.' },
+  { q: 'ما إيجاز القصر؟', a: 'التعبير عن معانٍ كثيرة بألفاظ قليلة دون حذف، كقوله تعالى: «ولكم في القصاص حياة».' },
+  { q: 'ما علامات نصب المضارع؟', a: 'الفتحة الظاهرة، الفتحة المقدرة، حذف النون من الأفعال الخمسة.' },
+  { q: 'من أشهر شعراء المعلقات؟', a: 'امرؤ القيس، زهير بن أبي سلمى، عنترة، طرفة، عمرو بن كلثوم، الأعشى...' },
+  { q: 'من أسس جماعة أبولو؟', a: 'أحمد زكي أبو شادي سنة 1932.' },
+  { q: 'ما الوحدة العضوية للقصيدة؟', a: 'ترابط أبيات القصيدة في موضوع وشعور واحد بحيث لا يُقدَّم بيت على آخر دون خلل.' },
+  { q: 'ما صيغة اسم الفاعل من الثلاثي؟', a: 'على وزن فاعل، مثل: كتب → كاتب.' },
+  { q: 'ما أشهر أوزان صيغ المبالغة؟', a: 'فعّال، مفعال، فعول، فعيل، فَعِل.' },
+  { q: 'ما المجاز المرسل؟', a: 'كلمة استُعملت في غير معناها الأصلي لعلاقة غير المشابهة مع قرينة مانعة.' },
+  { q: 'ما أخوات إنّ؟', a: 'أنّ، كأنّ، لكنّ، ليت، لعلّ.' },
+  { q: 'ماذا تعمل ظنّ وأخواتها؟', a: 'تنصب المبتدأ والخبر مفعولين.' },
+  { q: 'ما علامات جزم المضارع؟', a: 'السكون، حذف حرف العلة، حذف النون من الأفعال الخمسة.' },
+  { q: 'ما أنواع المنادى من حيث الإعراب؟', a: 'مبني (مفرد علم ونكرة مقصودة) ومنصوب (مضاف وشبيه به ونكرة غير مقصودة).' },
+  { q: 'ما طرق القصر؟', a: 'النفي والاستثناء، إنما، العطف بلا/بل/لكن، تقديم ما حقه التأخير.' },
+  { q: 'ما كمال الاتصال في الفصل والوصل؟', a: 'أن تكون الجملة الثانية توكيدًا أو بدلًا من الأولى فيُترك العطف.' },
+  { q: 'ما أضرب الخبر؟', a: 'ابتدائي، طلبي، إنكاري — بحسب حال المخاطب.' },
+  { q: 'من رواد الشعر الحر عربيًا؟', a: 'نازك الملائكة وبدر شاكر السياب ومن تبعهما.' },
+  { q: 'ما الرابطة القلمية؟', a: 'تجمع أدباء المهجر في نيويورك (جبران، نعيمة، أبو ماضي...).' },
+  { q: 'ما الموشح؟', a: 'فن شعري أندلسي متحرر جزئيًا من نظام القصيدة التقليدية مع قالب خاص.' },
+  { q: 'ما الفرق بين الطباق والمقابلة؟', a: 'الطباق بين ضدين، والمقابلة بين معنيين أو أكثر وما يقابلهما على الترتيب.' },
+  { q: 'متى يُبنى اسم لا النافية للجنس؟', a: 'إذا كان مفردًا (غير مضاف ولا شبيه بالمضاف) يُبنى على ما يُنصب به.' },
+  { q: 'ما أسماء الأفعال من حيث الزمن؟', a: 'ماض (هيهات)، مضارع (أفّ)، أمر (صه، عليك).' },
+  { q: 'ما سر جمال الكناية؟', a: 'إثبات المعنى بدليله وإعمال الفكر مع إمكانية إرادة المعنى الأصلي.' },
+  { q: 'ما شروط عمل اسم الفاعل المجرد من أل؟', a: 'أن يدل على الحال/الاستقبال وأن يعتمد على نفي أو استفهام أو مبتدأ أو موصوف.' },
+  { q: 'من أعلام الأدب الأندلسي؟', a: 'ابن زيدون، ابن خفاجة، ولادة بنت المستكفي، ابن عبد ربه...' },
+  { q: 'ما المقدمة الطللية؟', a: 'افتتاح القصيدة الجاهلية بالوقوف على آثار الديار وذكر الحبيب الراحل.' },
+  { q: 'ما قصيدة التفعيلة؟', a: 'شعر يلتزم التفعيلة ويتحرر من تساوي الشطرين ووحدة القافية التقليدية.' },
+  { q: 'ما لام الجحود؟', a: 'لام تسبقها كان المنفية، وينصب المضارع بعدها، مثل: ما كان ليخونَ.' }
+];
+
+// Spaced repetition state: { id: { interval, ease, due } }
+let cardState = st.get('m_cards', {});
+let currentCardIdx = 0;
+let cardFlipped = false;
+
+function getDueCards() {
+  const now = Date.now();
+  return CARDS_DATA.map((c, i) => ({ ...c, id: i, state: cardState[i] || { interval: 0, ease: 2.5, due: 0 } }))
+    .filter(c => c.state.due <= now)
+    .sort((a, b) => a.state.due - b.state.due);
+}
+
+function loadNextCard() {
+  const due = getDueCards();
+  if (!due.length) {
+    // All done for now — pick random
+    currentCardIdx = Math.floor(Math.random() * CARDS_DATA.length);
+  } else {
+    currentCardIdx = due[0].id;
+  }
+  const c = CARDS_DATA[currentCardIdx];
+  $('cardFront').textContent = c.q;
+  $('cardBack').textContent = c.a;
+  $('flashcardEl').classList.remove('flipped');
+  cardFlipped = false;
+  updateCardStats();
+}
+
+function flipCard() {
+  $('flashcardEl').classList.toggle('flipped');
+  cardFlipped = !cardFlipped;
+}
+
+function rateCard(rating) {
+  // rating: 0 hard, 1 medium, 2 easy
+  if (!cardFlipped) {
+    flipCard();
+    return;
+  }
+  const id = currentCardIdx;
+  let s = cardState[id] || { interval: 0, ease: 2.5, due: 0 };
+  if (rating === 0) {
+    s.interval = 0;
+    s.ease = Math.max(1.3, s.ease - 0.2);
+  } else if (rating === 1) {
+    s.interval = s.interval < 1 ? 1 : s.interval * s.ease * 0.8;
+    s.ease = Math.max(1.3, s.ease - 0.05);
+  } else {
+    s.interval = s.interval < 1 ? 1 : s.interval * s.ease;
+    s.ease = Math.min(3.0, s.ease + 0.05);
+  }
+  s.due = Date.now() + s.interval * 24 * 60 * 60 * 1000;
+  cardState[id] = s;
+  st.set('m_cards', cardState);
+  addPoints(rating === 2 ? 8 : rating === 1 ? 5 : 3);
+  markStudyActivity();
+  setTimeout(loadNextCard, 300);
+}
+
+function updateCardStats() {
+  const total = CARDS_DATA.length;
+  const reviewed = Object.keys(cardState).length;
+  const due = getDueCards().length;
+  $('cardStats').textContent = `راجعْت ${reviewed} من ${total} · مستحق الآن: ${due}`;
+}
+
+/* ===================== TIMER ===================== */
+let ts = 1500, ti = null;
+function tui() {
+  $('timerDisplay').textContent = String(Math.floor(ts / 60)).padStart(2, '0') + ':' + String(ts % 60).padStart(2, '0');
+}
+function startTimer() {
+  if (ti) return;
+  ti = setInterval(() => {
+    if (ts > 0) { ts--; tui(); }
+    else {
+      clearInterval(ti); ti = null;
+      showToast('⏰ انتهت الجلسة! خذ استراحة 5 دقائق.');
+      addPoints(25);
+      unlockBadge('pomodoro');
+    }
+  }, 1000);
+}
+function resetTimer() {
+  clearInterval(ti); ti = null; ts = 1500; tui();
+}
+
+/* ===================== EXAM DATE & PLANNER ===================== */
+function examUI() {
+  const d = st.get('m_exam', '');
+  $('examDate').value = d;
+  const e = $('examCountdown');
+  if (!d) { e.textContent = 'حدّد موعد امتحانك'; return; }
+  const n = Math.ceil((new Date(d) - new Date()) / 864e5);
+  e.textContent = n > 0 ? '⏳ متبقي ' + n + ' يومًا' : '📅 حان موعد الامتحان';
+}
+$('examDate').onchange = e => { st.set('m_exam', e.target.value); examUI(); plan(); };
+
+function plan() {
+  const d = st.get('m_exam', ''), left = total - done.size, p = $('planner');
+  if (!d) {
+    p.textContent = '📅 حدّد موعد امتحانك لأحسب لك خطة المذاكرة اليومية الذكية.';
+    return;
+  }
+  const n = Math.ceil((new Date(d) - new Date()) / 864e5);
+  if (n <= 0) p.textContent = '📅 حان موعد امتحانك. راجع أخطاءك وحل الامتحانات المؤقتة.';
+  else if (left === 0) p.textContent = '🎉 أنهيت كل الدروس! خصص الأيام المتبقية للمراجعة وحل الامتحانات.';
+  else p.textContent = '📅 متبقي ' + left + ' درسًا في ' + n + ' يومًا ← أنجز نحو ' + Math.max(1, Math.ceil(left / n)) + ' درسًا يوميًا + راجع أخطاءك.';
+}
+
+/* ===================== QUESTIONS ===================== */
+const Q = {
+  nahw: [
+    { q: '«لولا العلمُ لانتشر الجهلُ» — إعراب «العلم»:', o: ['فاعل مرفوع', 'مبتدأ مرفوع', 'اسم لولا منصوب'], a: 1, e: 'بعد «لولا» يأتي مبتدأ خبره محذوف وجوبًا.' },
+    { q: '«أصبحنا وأصبح الملكُ لله» — نوع «أصبح» في الأولى والثانية:', o: ['تامة ثم ناقصة', 'ناقصة ثم تامة', 'كلتاهما ناقصة'], a: 0, e: 'الأولى بمعنى دخلنا في الصباح فهي تامة، والثانية لها اسم وخبر فهي ناقصة.' },
+    { q: '«كاد المطرُ يهطلُ» — «كاد» من أفعال:', o: ['المقاربة', 'الرجاء', 'الشروع'], a: 0, e: 'كاد وأخواتها تدل على قرب وقوع الخبر.' },
+    { q: '«لن يخيبَ المجتهدُ» — علامة نصب «يخيب»:', o: ['الفتحة', 'الياء', 'حذف النون'], a: 0, e: 'المضارع الصحيح الآخر يُنصب بالفتحة بعد «لن».' },
+    { q: 'اسم الفاعل من «كتب» هو:', o: ['كاتب', 'مكتوب', 'كتابة'], a: 0, e: 'يُصاغ اسم الفاعل من الثلاثي على وزن فاعل.' },
+    { q: '«ما أجملَ السماءَ!» — «ما» هنا:', o: ['نكرة تامة مبتدأ', 'موصولة', 'استفهامية'], a: 0, e: 'في صيغة التعجب «ما» نكرة تامة بمعنى شيء عظيم.' },
+    { q: '«لا طالبَ مهملٌ» — نوع «لا»:', o: ['نافية للجنس', 'ناهية', 'عاطفة'], a: 0, e: 'تعمل عمل إنّ وتنفي الجنس على سبيل التنصيص.' },
+    { q: 'خبر أفعال المقاربة يكون:', o: ['جملة فعلية فعلها مضارع', 'مفردًا منصوبًا', 'جملة اسمية'], a: 0, e: 'يشترط أن يكون خبر كاد وأخواتها جملة مضارعية.' },
+    { q: '«شرع الطالبُ يكتبُ» — «شرع» من أفعال:', o: ['الشروع', 'المقاربة', 'الرجاء'], a: 0, e: 'أفعال الشروع تدل على البدء في الفعل.' },
+    { q: 'اسم المفعول من «استخرج»:', o: ['مُستخرَج', 'مُستخرِج', 'استخراج'], a: 0, e: 'من غير الثلاثي: وزن المضارع مع ميم مضمومة وفتح ما قبل الآخر.' },
+    { q: '«نحن — الجنودَ — ندافع عن الوطن» — «الجنود»:', o: ['مفعول به لفعل محذوف (اختصاص)', 'بدل', 'توكيد'], a: 0, e: 'أسلوب اختصاص: مفعول به لفعل محذوف وجوبًا.' },
+    { q: '«هيهات النجاحُ بلا جهد» — «هيهات»:', o: ['اسم فعل ماضٍ', 'فعل ماضٍ', 'حرف'], a: 0, e: 'اسم فعل ماضٍ بمعنى بَعُدَ.' },
+    { q: 'علامة نصب الأفعال الخمسة:', o: ['حذف النون', 'الفتحة', 'الياء'], a: 0, e: 'الأفعال الخمسة تُنصب وتُجزم بحذف النون.' },
+    { q: '«عسى أن تنجحَ» — المصدر المؤول من أن والفعل في محل:', o: ['نصب خبر عسى', 'رفع فاعل', 'جر بحرف محذوف'], a: 0, e: 'خبر عسى جملة أو مصدر مؤول في محل نصب.' },
+    { q: '«إنّ الطالبين مجتهدان» — اسم إنّ:', o: ['الطالبين منصوب بالياء', 'الطالبين مرفوع', 'مجتهدان اسم إن'], a: 0, e: 'اسم إن منصوب، والمثنى يُنصب بالياء.' },
+    { q: '«لم يكتبْ الواجبَ» — علامة جزم «يكتب»:', o: ['السكون', 'حذف النون', 'حذف حرف العلة'], a: 0, e: 'المضارع الصحيح الآخر يُجزم بالسكون.' },
+    { q: '«يا طالبَ العلمِ أقبل» — نوع المنادى:', o: ['مضاف منصوب', 'مفرد علم مبني', 'نكرة مقصودة'], a: 0, e: 'المنادى المضاف يُنصب.' },
+    { q: '«ظننتُ الجوَّ معتدلًا» — «معتدلًا»:', o: ['مفعول به ثانٍ', 'حال', 'خبر كان'], a: 0, e: 'ظن تنصب مفعولين أصلهما مبتدأ وخبر.' },
+    { q: '«لا تهملوا دروسكم» — علامة جزم «تهملوا»:', o: ['حذف النون', 'السكون', 'حذف حرف العلة'], a: 0, e: 'من الأفعال الخمسة يُجزم بحذف النون.' },
+    { q: '«قرأتُ ثلاثةَ كتبٍ» — تمييز العدد:', o: ['كتب مجرور', 'كتب منصوب', 'كتب مرفوع'], a: 0, e: 'تمييز العدد 3–10 جمع مجرور.' },
+    { q: 'صيغة المبالغة من «غفر» على وزن فعّال:', o: ['غفّار', 'غفور', 'مغفرة'], a: 0, e: 'فعّال من صيغ المبالغة الشائعة.' },
+    { q: '«ما زال المطرُ هاطلًا» — ما زال من:', o: ['أخوات كان', 'أفعال المقاربة', 'ظن وأخواتها'], a: 0, e: 'ما زال تعمل عمل كان بشرط تقدم النفي.' },
+    { q: '«إيهِ من حديث» — «إيه»:', o: ['اسم فعل مضارع', 'فعل أمر', 'حرف'], a: 0, e: 'اسم فعل مضارع بمعنى زدني من الحديث.' }
+  ],
+  balagha: [
+    { q: '«الكتابُ صديقٌ وفيٌّ» — نوع الصورة البيانية:', o: ['تشبيه بليغ', 'استعارة تصريحية', 'مجاز مرسل'], a: 0, e: 'حُذفت الأداة ووجه الشبه.' },
+    { q: 'المحسن البديعي بين «الليل» و«النهار»:', o: ['جناس تام', 'طباق إيجاب', 'سجع'], a: 1, e: 'جمع الكلمتين بين الشيء وضده طباق إيجاب.' },
+    { q: '«ضحكت الأرضُ بالزهور» — نوع الاستعارة:', o: ['مكنية', 'تصريحية', 'تمثيلية'], a: 0, e: 'حُذف المشبه به (الإنسان) وبقي لازمه (الضحك).' },
+    { q: '«فلانٌ كثيرُ الرماد» كناية عن:', o: ['الكرم', 'الفقر', 'الشجاعة'], a: 0, e: 'كثرة الرماد تدل على كثرة الطبخ للضيوف.' },
+    { q: 'التشبيه الذي حُذفت فيه الأداة ووجه الشبه يُسمى:', o: ['بليغًا', 'مرسلًا', 'مفصلًا'], a: 0, e: 'التشبيه البليغ تحذف فيه الأداة ووجه الشبه.' },
+    { q: '«رأيت أسدًا يخطب» على سبيل:', o: ['استعارة تصريحية', 'استعارة مكنية', 'تشبيه مرسل'], a: 0, e: 'صُرّح بالمشبه به (أسد) وحُذف المشبه (الرجل الشجاع).' },
+    { q: '«ولكم في القصاص حياة» يُعد من:', o: ['إيجاز القصر', 'إطناب', 'مساواة'], a: 0, e: 'معانٍ عظيمة في ألفاظ قليلة دون حذف.' },
+    { q: 'الجمع بين «يُحيي» و«يُميت» يُسمى:', o: ['طباقًا', 'جناسًا', 'سجعًا'], a: 0, e: 'طباق إيجاب لأنه جمع بين ضدين.' },
+    { q: '«العلم نور والجهل ظلام» — المحسن:', o: ['مقابلة', 'جناس ناقص', 'تورية'], a: 0, e: 'مقابلة بين معنيين وما يقابلهما.' },
+    { q: 'خروج الأمر إلى الدعاء في «ربنا اغفر لنا» لأن:', o: ['الطلب من الأدنى إلى الأعلى', 'الطلب على سبيل الوجوب', 'النهي عن الفعل'], a: 0, e: 'إذا كان الأمر من البشر إلى الله فهو دعاء.' },
+    { q: '«هل يستوي الذين يعلمون والذين لا يعلمون» غرض الاستفهام:', o: ['النفي', 'التعجب فقط', 'التمني'], a: 0, e: 'الاستفهام هنا بمعنى النفي: لا يستوون.' },
+    { q: 'التشبيه التمثيلي يعتمد على:', o: ['وجه شبه صورة مركبة', 'أداة مذكورة فقط', 'حذف المشبه'], a: 0, e: 'وجه الشبه فيه منتزع من عدة أشياء.' },
+    { q: '«إنما النجاح بالجد» طريق القصر:', o: ['إنما', 'النفي والاستثناء', 'تقديم ما حقه التأخير'], a: 0, e: 'إنما من أشهر طرق القصر.' },
+    { q: 'علاقة المجاز في «رعت الماشية الغيث»:', o: ['المسببية', 'السببية', 'الجزئية'], a: 0, e: 'الغيث سبب النبات فذكر السبب وأراد المسبب.' },
+    { q: '«جاء القوم إلا عليًا» — إلا أداة:', o: ['استثناء', 'حصر فقط', 'عطف'], a: 0, e: 'أسلوب استثناء، وعلي مستثنى منصوب.' },
+    { q: 'التورية تعني:', o: ['لفظ له معنيان قريب وبعيد ويُراد البعيد', 'تكرار اللفظ', 'الجمع بين ضدين'], a: 0, e: 'التورية إيراد لفظ له معنيان والمراد البعيد.' },
+    { q: '«فصبر جميل» على تقدير:', o: ['إيجاز حذف', 'إطناب', 'تشبيه بليغ'], a: 0, e: 'حُذف المبتدأ والتقدير أمري صبر جميل.' },
+    { q: 'من أغراض الخبر البلاغية:', o: ['التحسر والفخر والمدح', 'النداء فقط', 'الأمر والنهي'], a: 0, e: 'الخبر يخرج إلى معانٍ كالتحسر والفخر...' },
+    { q: '«اللهم وفّقنا» الأمر هنا غرضه:', o: ['دعاء', 'تهديد', 'تعجيز'], a: 0, e: 'الأمر من العبد إلى الله دعاء.' },
+    { q: 'المجاز المرسل علاقته الجزئية مثل:', o: ['ألقِ كلمة طيبة (كلمة → كلام)', 'رأيت أسدًا يخطب', 'العلم نور'], a: 0, e: 'أطلق الجزء وأراد الكل.' },
+    { q: 'الطباق بين «يُضحك» و«يبكي» نوعه:', o: ['طباق إيجاب', 'طباق سلب', 'جناس'], a: 0, e: 'ذكر الضدين صراحة طباق إيجاب.' }
+  ],
+  adab: [
+    { q: 'من أشهر شعراء المعلقات في العصر الجاهلي:', o: ['امرؤ القيس', 'أحمد شوقي', 'حافظ إبراهيم'], a: 0, e: 'امرؤ القيس صاحب معلقة «قفا نبك».' },
+    { q: 'اتسمت مدرسة الإحياء والبعث بـ:', o: ['الغموض والرمزية', 'محاكاة القدماء في الوزن والقافية', 'الشعر المرسل'], a: 1, e: 'أحيت أسلوب الشعر القديم متأثرة بالقدماء.' },
+    { q: 'من أسّس جماعة أبولو؟', o: ['أحمد زكي أبو شادي', 'العقاد', 'المازني'], a: 0, e: 'أسسها أحمد زكي أبو شادي سنة 1932.' },
+    { q: 'من لُقّب بأمير الشعراء؟', o: ['أحمد شوقي', 'حافظ إبراهيم', 'البارودي'], a: 0, e: 'بُويع أحمد شوقي بإمارة الشعر سنة 1927.' },
+    { q: 'من خصائص مدرسة الديوان:', o: ['الوحدة العضوية للقصيدة', 'الاهتمام بالمديح التقليدي', 'الإكثار من المحسنات'], a: 0, e: 'دعت مدرسة الديوان إلى الوحدة العضوية والصدق الشعوري.' },
+    { q: 'شاعر الرسول ﷺ في المدينة:', o: ['حسان بن ثابت', 'كعب بن زهير', 'الخنساء'], a: 0, e: 'حسان بن ثابت الأنصاري شاعر الرسول.' },
+    { q: 'من شعراء النقائض في العصر الأموي:', o: ['جرير والفرزدق', 'بشار وأبو نواس', 'المتنبي وأبو تمام'], a: 0, e: 'اشتهرت نقائض جرير والفرزدق والأخطل.' },
+    { q: 'الغزل العذري يتميز بـ:', o: ['العفة وصدق العاطفة', 'الوصف الحسي الصريح', 'المدح السياسي'], a: 0, e: 'يرتبط بعشيق واحد ويغلب عليه العفاف.' },
+    { q: 'من رواد مدرسة الإحياء:', o: ['البارودي ثم شوقي وحافظ', 'العقاد وشكري', 'ناجي والشابي'], a: 0, e: 'بدأها البارودي وتبعه شوقي وحافظ.' },
+    { q: 'مجلة «أبولو» ارتبطت بـ:', o: ['جماعة أبولو الشعرية', 'مدرسة الديوان', 'أدب المهجر فقط'], a: 0, e: 'أصدرتها جماعة أبولو لنشر الشعر الجديد.' },
+    { q: 'الوقوف على الأطلال سمة بارزة في شعر:', o: ['العصر الجاهلي', 'العصر العباسي فقط', 'الشعر الحر'], a: 0, e: 'مقدمات الطلل شائعة في القصيدة الجاهلية.' },
+    { q: 'من شعراء المهجر الذين أثروا في الرومانتيكية العربية:', o: ['جبران ونسيب عريضة وإيليا أبو ماضي', 'شوقي وحافظ', 'جرير والفرزدق'], a: 0, e: 'أدباء المهجر أسهموا في التجديد العاطفي والرمزي.' },
+    { q: 'من رواد الشعر الحر في العربية:', o: ['نازك الملائكة والسياب', 'شوقي والبارودي', 'جرير والفرزدق'], a: 0, e: 'نازك والسياب من أوائل من كتب قصيدة التفعيلة.' },
+    { q: 'الرابطة القلمية تأسست في:', o: ['نيويورك', 'القاهرة', 'بغداد'], a: 0, e: 'من أبرز تجمعات أدباء المهجر الشمالي.' },
+    { q: 'ابن زيدون يُنسب إلى الأدب:', o: ['الأندلسي', 'الجاهلي', 'المهجري'], a: 0, e: 'من أشهر شعراء الأندلس وصاحب الرسالة الجدية والهزلية.' },
+    { q: 'من خصائص الشعر الجاهلي:', o: ['الوقوف على الأطلال وقوة اللفظ', 'التفعيلة الحرة', 'الرمز الصوفي'], a: 0, e: 'المقدمة الطللية وجزالة الأسلوب من سماته.' },
+    { q: 'أبو نواس اشتهر بـ:', o: ['الخمريات والتجديد في المقدمة', 'المعلقات', 'الشعر الوطني الحديث'], a: 0, e: 'دعا إلى ترك الأطلال ووصف الخمر والحياة العباسية.' },
+    { q: 'ميخائيل نعيمة من أدباء:', o: ['المهجر', 'الأندلس', 'الإحياء'], a: 0, e: 'من أعلام الرابطة القلمية والنقد المهجري.' },
+    { q: 'فن الموشحات ازدهر في:', o: ['الأندلس', 'العصر الجاهلي', 'صدر الإسلام'], a: 0, e: 'الموشح فن أندلسي مميز في البناء والموسيقى.' },
+    { q: 'البارودي يُعد رائد:', o: ['مدرسة الإحياء', 'الشعر الحر', 'الرمزية'], a: 0, e: 'أحيا عمود الشعر العربي في العصر الحديث.' },
+    { q: 'إيليا أبو ماضي من شعراء:', o: ['المهجر المشهورين بالتأمل', 'النقائض', 'الموشحات'], a: 0, e: 'اشتهر بقصائد تأملية مثل الطلاسم.' }
+  ]
+};
+
+countUp($('stQ'), Object.values(Q).reduce((t, x) => t + x.length, 0));
+countUp($('stL'), total);
+countUp($('stCards'), CARDS_DATA.length);
+
+let cur = [], ans = {}, locked = false;
+
+function loadQuiz() {
+  const b = $('quizBranch').value;
+  locked = false;
+  ans = {};
+  $('quizScoreBox').style.display = 'none';
+  $('subBtn').textContent = 'تصحيح الإجابات';
+  cur = Q[b].map((it, k) => {
+    const ix = it.o.map((_, i) => i).sort(() => Math.random() - 0.5);
+    return { id: b + k, q: it.q, e: it.e, o: ix.map(i => it.o[i]), a: ix.indexOf(it.a) };
+  });
+  $('quizContainer').innerHTML = cur.map((it, qi) =>
+    `<div style="margin-bottom:1.1rem">
+      <p style="font-weight:800;margin-bottom:.5rem">${qi + 1}. ${it.q}</p>
+      ${it.o.map((o, oi) => `<button class="quiz-option" onclick="selectOpt(${qi},${oi},this)">${o}</button>`).join('')}
+      <p class="qx"></p>
+    </div>`
+  ).join('');
+}
+
+function selectOpt(q, o, btn) {
+  if (locked) return;
+  ans[q] = o;
+  btn.parentElement.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function submitQuiz() {
+  if (locked) { loadQuiz(); return; }
+  if (Object.keys(ans).length < cur.length) { showToast('⚠️ أجب عن كل الأسئلة أولًا'); return; }
+  locked = true;
+  markStudyActivity();
+  let ok = 0;
+  $('quizContainer').querySelectorAll(':scope > div').forEach((d, qi) => {
+    const bs = d.querySelectorAll('.quiz-option'), it = cur[qi];
+    bs[it.a].classList.add('correct');
+    if (ans[qi] === it.a) { ok++; W.delete(it.id); }
+    else { bs[ans[qi]].classList.add('wrong'); W.add(it.id); }
+    d.querySelector('.qx').textContent = it.e;
+  });
+  st.set('m_wrong', [...W]);
+  refreshUpgradePanel();
+  const b = $('quizBranch').value, best = st.get('m_best', {});
+  let gain = 0;
+  if (best[b] == null || ok > best[b]) {
+    gain = (ok - (best[b] || 0)) * 40;
+    best[b] = ok;
+    st.set('m_best', best);
+  }
+  addPoints(ok * 10 + gain);
+  if (ok === cur.length) unlockBadge('perfect_quiz');
+  renderAch();
+  updateSmartInsights();
+  const box = $('quizScoreBox');
+  box.innerHTML = `<strong>نتيجتك:</strong> ${ok} من ${cur.length}. ` +
+    (gain ? `أُضيفت <strong>${gain + ok * 10} نقطة</strong>.` : `أُضيفت <strong>${ok * 10} نقطة</strong>.`);
+  box.style.display = 'block';
+  $('subBtn').textContent = 'اختبار جديد';
+}
+
+/* ===================== POINTS & LEVELS ===================== */
+function getPoints() {
+  const best = st.get('m_best', {});
+  const base = Object.values(best).reduce((t, x) => t + x, 0) * 50;
+  return st.get('m_extra_pts', 0) + base;
+}
+function addPoints(n) {
+  st.set('m_extra_pts', st.get('m_extra_pts', 0) + n);
+  updateLevelUI();
+  renderAch();
+}
+function updateLevelUI() {
+  const pts = getPoints();
+  const level = Math.floor(pts / 200) + 1;
+  const into = pts % 200;
+  $('levelNum').textContent = level;
+  $('levelProgressText').textContent = into + ' / 200';
+  $('levelBar').style.width = (into / 200 * 100) + '%';
+  $('levelBadge').textContent = '· المستوى ' + level;
+  $('studentPoints').textContent = pts;
+  if (level >= 5) unlockBadge('level5');
+  if (level >= 10) unlockBadge('level10');
+}
+
+/* ===================== BADGES ===================== */
+const BADGES = [
+  { id: 'first_lesson', icon: '📘', name: 'أول درس', desc: 'أنهيت أول درس' },
+  { id: 'grade_complete', icon: '🎓', name: 'منهي الصف', desc: 'أنهيت منهج صف كامل' },
+  { id: 'perfect_quiz', icon: '💯', name: 'درجة كاملة', desc: 'حصلت على الدرجة النهائية في اختبار' },
+  { id: 'pomodoro', icon: '⏱️', name: 'التركيز', desc: 'أنهيت جلسة بومودورو' },
+  { id: 'streak3', icon: '🔥', name: 'استمرارية', desc: '3 أيام متتالية' },
+  { id: 'streak7', icon: '⚡', name: 'أسبوع نار', desc: '7 أيام متتالية' },
+  { id: 'level5', icon: '⭐', name: 'المستوى 5', desc: 'وصلت للمستوى 5' },
+  { id: 'level10', icon: '👑', name: 'الخبير', desc: 'وصلت للمستوى 10' },
+  { id: 'reviewer', icon: '🔁', name: 'المراجع', desc: 'راجعت 10 أخطاء' },
+  { id: 'challenger', icon: '🎯', name: 'المتحدي', desc: 'أنهيت 5 تحديات يومية' }
+];
+function unlockBadge(id) {
+  const unlocked = st.get('m_badges', []);
+  if (unlocked.includes(id)) return;
+  unlocked.push(id);
+  st.set('m_badges', unlocked);
+  const b = BADGES.find(x => x.id === id);
+  if (b) {
+    showToast('🏅 شارة جديدة: ' + b.name);
+    celebrate('🏅', 'شارة جديدة!', b.name + ' — ' + b.desc);
+  }
+  renderBadges();
+}
+function renderBadges() {
+  const unlocked = st.get('m_badges', []);
+  $('badgesGrid').innerHTML = BADGES.map(b =>
+    `<div class="ach-badge${unlocked.includes(b.id) ? ' unlocked' : ''}" title="${b.desc}">
+      <span>${b.icon}</span>${b.name}
+    </div>`
+  ).join('');
+}
+
+/* ===================== STREAK ===================== */
+function refreshStreak() {
+  const k = st.get('m_streak', { d: '', n: 0 });
+  $('streak').textContent = k.n || 0;
+  if (k.n >= 3) unlockBadge('streak3');
+  if (k.n >= 7) unlockBadge('streak7');
+}
+function markStudyActivity() {
+  const t = new Date().toDateString();
+  const k = st.get('m_streak', { d: '', n: 0 });
+  if (k.d !== t) {
+    const y = new Date(Date.now() - 864e5).toDateString();
+    k.n = k.d === y ? (k.n || 0) + 1 : 1;
+    k.d = t;
+    st.set('m_streak', k);
+  }
+  refreshStreak();
+}
+
+/* ===================== DAILY CHALLENGE ===================== */
+function getDailyChallenge() {
+  const key = new Date().toISOString().slice(0, 10);
+  let ch = st.get('m_challenge', null);
+  if (!ch || ch.date !== key) {
+    const types = [
+      { type: 'quiz', text: 'حل 4 أسئلة من بنك النحو أو البلاغة', pts: 40 },
+      { type: 'lesson', text: 'أنه درسًا واحدًا جديدًا من المنهج', pts: 30 },
+      { type: 'cards', text: 'راجع 5 بطاقات استذكار', pts: 25 },
+      { type: 'wrong', text: 'راجع أخطاءك السابقة (إن وُجدت)', pts: 35 },
+      { type: 'timer', text: 'أكمل جلسة بومودورو كاملة', pts: 30 }
+    ];
+    ch = { date: key, ...types[Math.floor(Math.random() * types.length)], done: false };
+    st.set('m_challenge', ch);
+  }
+  return ch;
+}
+function renderChallenge() {
+  const ch = getDailyChallenge();
+  $('challengeText').textContent = ch.done ? '✅ أحسنت! أنهيت تحدي اليوم (+' + ch.pts + ' نقطة)' : ch.text;
+  $('challengeBtn').textContent = ch.done ? 'مكتمل' : 'ابدأ التحدي';
+  $('challengeBtn').disabled = ch.done;
+}
+function doDailyChallenge() {
+  const ch = getDailyChallenge();
+  if (ch.done) return;
+  if (ch.type === 'quiz') { $('quiz-section').scrollIntoView({ behavior: 'smooth' }); showToast('حل الأسئلة ثم اضغط هنا مرة أخرى بعد الانتهاء'); }
+  else if (ch.type === 'lesson') { $('courses').scrollIntoView({ behavior: 'smooth' }); }
+  else if (ch.type === 'cards') { openTool('tab-cards', '🗂️ بطاقات متباعدة'); }
+  else if (ch.type === 'wrong') { startExam('wrong'); }
+  else if (ch.type === 'timer') { openTool('tab-code', '⏱️ مؤقت المذاكرة'); }
+  // Simple completion: mark done after interaction + points
+  // For better UX we mark on next relevant action, but for now allow manual complete after start
+  setTimeout(() => {
+    if (!getDailyChallenge().done) {
+      // User can complete by confirming
+    }
+  }, 500);
+}
+// Better: complete challenge when relevant action happens
+function tryCompleteChallenge(type) {
+  const ch = getDailyChallenge();
+  if (ch.done || ch.type !== type) return;
+  ch.done = true;
+  st.set('m_challenge', ch);
+  addPoints(ch.pts);
+  const count = st.get('m_challenges_done', 0) + 1;
+  st.set('m_challenges_done', count);
+  if (count >= 5) unlockBadge('challenger');
+  renderChallenge();
+  showToast('⚡ تحدي يومي مكتمل! +' + ch.pts + ' نقطة');
+}
+
+/* ===================== SMART INSIGHTS ===================== */
+function updateSmartInsights() {
+  const box = $('smartInsights');
+  const insights = [];
+  const wrongCount = W.size;
+  const donePct = total ? Math.round(done.size / total * 100) : 0;
+  const best = st.get('m_best', {});
+
+  if (wrongCount >= 5) {
+    insights.push({ type: 'danger', text: `لديك ${wrongCount} سؤالًا تحتاج مراجعة. استخدم «راجع أخطائي» أو «تدريب نقاط الضعف».` });
+  }
+  if (donePct < 30 && done.size > 0) {
+    insights.push({ type: 'gold', text: 'أنت في بداية الطريق. التزم بهدفك اليومي لترتفع نسبة الإنجاز بسرعة.' });
+  }
+  if (donePct >= 70) {
+    insights.push({ type: '', text: 'إنجاز ممتاز في المنهج! ركّز الآن على المراجعة والامتحانات المؤقتة.' });
+  }
+  const weakBranch = Object.entries(best).sort((a, b) => (a[1] || 0) - (b[1] || 0))[0];
+  if (weakBranch && (best[weakBranch[0]] || 0) < 3) {
+    const names = { nahw: 'النحو', balagha: 'البلاغة', adab: 'الأدب' };
+    insights.push({ type: 'danger', text: `نقطة ضعف محتملة في فرع ${names[weakBranch[0]] || weakBranch[0]}. خصص له جلسة إضافية.` });
+  }
+  if (!insights.length) {
+    insights.push({ type: 'gold', text: 'أداؤك متوازن حتى الآن. استمر في الحل والمراجعة يوميًا.' });
+  }
+
+  box.innerHTML = '<h4 style="margin-bottom:0.5rem;color:var(--gold)">🔎 تحليل ذكي سريع</h4>' +
+    insights.map(i => `<div class="insight-card ${i.type}">${i.text}</div>`).join('');
+}
+
+/* ===================== EXAMS ===================== */
+let ex = null;
+function mix(it, id) {
+  const ix = it.o.map((_, i) => i).sort(() => Math.random() - 0.5);
+  return { id, q: it.q, e: it.e, o: ix.map(i => it.o[i]), a: ix.indexOf(it.a) };
+}
+function startExam(mode) {
+  let pool = [];
+  Object.entries(Q).forEach(([b, l]) => l.forEach((it, i) => pool.push(mix(it, b + i))));
+  if (mode === 'wrong') {
+    pool = pool.filter(x => W.has(x.id));
+    if (!pool.length) { showToast('لا أخطاء محفوظة. أحسنت!'); return; }
+  } else if (mode === 'weak') {
+    // Prioritize wrong + lowest best scores branches
+    const wrongPool = pool.filter(x => W.has(x.id));
+    pool = wrongPool.length ? wrongPool : pool.sort(() => Math.random() - 0.5).slice(0, 8);
+  }
+  pool.sort(() => Math.random() - 0.5);
+  if (mode === 'full') pool = pool.slice(0, 12);
+  if (ex) clearInterval(ex.h);
+  ex = { items: pool, ans: {}, mode, t: 600, done: false };
+  $('exTitle').textContent = mode === 'full' ? '⏱️ امتحان مؤقت (10 دقائق)' : mode === 'wrong' ? '🔁 مراجعة أخطائي' : '🎯 تدريب نقاط الضعف';
+  $('exRes').style.display = 'none';
+  $('exBtn').style.display = '';
+  $('exBody').innerHTML = pool.map((it, qi) =>
+    `<div class="exq" style="margin:1rem 0">
+      <p style="font-weight:800;margin-bottom:.5rem">${qi + 1}. ${it.q}</p>
+      ${it.o.map((o, oi) => `<button class="quiz-option" onclick="exPick(${qi},${oi},this)">${o}</button>`).join('')}
+      <p class="qx"></p>
+    </div>`
+  ).join('');
+  const tm = $('exTimer');
+  if (mode === 'full') {
+    tm.style.display = '';
+    const tk = () => { tm.textContent = '⏳ ' + String(Math.floor(ex.t / 60)).padStart(2, '0') + ':' + String(ex.t % 60).padStart(2, '0'); };
+    tk();
+    ex.h = setInterval(() => {
+      if (!$('examModal').classList.contains('open')) { clearInterval(ex.h); return; }
+      ex.t--; tk();
+      if (ex.t <= 0) finishExam();
+    }, 1000);
+  } else tm.style.display = 'none';
+  openModal('examModal');
+}
+function exPick(q, o, b) {
+  if (ex.done) return;
+  ex.ans[q] = o;
+  b.parentElement.querySelectorAll('.quiz-option').forEach(x => x.classList.remove('selected'));
+  b.classList.add('selected');
+}
+function finishExam() {
+  if (!ex || ex.done) return;
+  markStudyActivity();
+  ex.done = true;
+  clearInterval(ex.h);
+  let ok = 0;
+  $('exBody').querySelectorAll('.exq').forEach((d, qi) => {
+    const it = ex.items[qi], bs = d.querySelectorAll('.quiz-option');
+    bs[it.a].classList.add('correct');
+    if (ex.ans[qi] === it.a) { ok++; W.delete(it.id); }
+    else {
+      if (ex.ans[qi] != null) bs[ex.ans[qi]].classList.add('wrong');
+      W.add(it.id);
+    }
+    d.querySelector('.qx').textContent = it.e;
+  });
+  st.set('m_wrong', [...W]);
+  refreshUpgradePanel();
+  const n = ex.items.length;
+  if (ex.mode === 'full') {
+    const h = st.get('m_exams', []);
+    h.push({ d: new Date().toLocaleDateString('ar-EG'), s: ok, n });
+    st.set('m_exams', h.slice(-10));
+  }
+  addPoints(ok * 12);
+  if (ok === n) unlockBadge('perfect_quiz');
+  if (W.size === 0 && st.get('m_wrong', []).length === 0) { /* cleaned */ }
+  tryCompleteChallenge(ex.mode === 'wrong' ? 'wrong' : 'quiz');
+  const r = $('exRes');
+  r.innerHTML = '<strong>نتيجتك: ' + ok + ' من ' + n + '</strong> (' + Math.round(100 * ok / n) + '%). ' +
+    (ok === n ? 'ممتاز!' : 'حُفظت الأسئلة الخاطئة لتراجعها.');
+  r.style.display = 'block';
+  $('exBtn').style.display = 'none';
+  renderAch();
+  updateSmartInsights();
+  if (ok / n >= 0.8) celebrate('🏆', 'أداء رائع!', ok + ' من ' + n + '، واصل التقدم.');
+}
+function closeExam() {
+  if (ex) clearInterval(ex.h);
+  closeModal('examModal');
+}
+
+/* ===================== RENDER ACH ===================== */
+const BN = { nahw: 'النحو', balagha: 'البلاغة', adab: 'الأدب' };
+function renderAch() {
+  plan();
+  const pts = getPoints();
+  $('studentPoints').textContent = pts;
+  const best = st.get('m_best', {});
+  $('ach').innerHTML = `
+    <p><strong>${esc(S.name)}</strong> · ${esc(S.grade)}</p>
+    <p>النقاط: <strong style="color:var(--gold)">${pts}</strong> · المستوى: <strong>${Math.floor(pts / 200) + 1}</strong></p>
+    <p>الدروس المنجزة: <strong>${done.size}</strong> من ${total}</p>
+    ${Object.keys(BN).map(k => `<p>أفضل نتيجة في ${BN[k]}: ${best[k] != null ? best[k] + ' من ' + Q[k].length : 'لم تبدأ بعد'}</p>`).join('')}
+    ${exHist()}
+  `;
+  renderBadges();
+}
+function exHist() {
+  const h = st.get('m_exams', []).slice(-5).reverse();
+  return '<h4 style="margin:.8rem 0 .3rem;color:var(--gold)">نتائج امتحاناتي</h4>' +
+    (h.length ? h.map(x => '<p>' + x.d + ': ' + x.s + ' من ' + x.n + '</p>').join('') : '<p>لم تدخل امتحانًا بعد.</p>') +
+    '<p>أخطاء للمراجعة: ' + W.size + '</p>' +
+    '<p>محاضرات شاهدتها: ' + WATCH.size + ' من ' + LECTURES.length + '</p>';
+}
+
+/* ===================== LESSONS & VIDEO ===================== */
+function openLesson(k) {
+  const t = k.split('|')[1];
+  $('lsTitle').textContent = t;
+  $('lsBody').innerHTML = (LES[t] || ['لا يوجد محتوى تفصيلي لهذا الدرس بعد.']).map(x => '<p style="margin:.6rem 0">' + x + '</p>').join('');
+  const b = $('lsDone');
+  const u = () => b.textContent = done.has(k) ? '✓ أنجزته (إلغاء)' : 'أنهيت الدرس ✓';
+  u();
+  b.onclick = () => {
+    const i = document.querySelector('input[data-k="' + k + '"]');
+    if (i) { i.checked = !i.checked; i.dispatchEvent(new Event('change', { bubbles: true })); }
+    u();
+    if (done.has(k)) {
+      tryCompleteChallenge('lesson');
+      if (done.size === 1) unlockBadge('first_lesson');
+    }
+  };
+  openModal('lessonModal');
+}
+
+function embed(u) {
+  u = String(u);
+  if (!/^https:\/\//.test(u)) return null;
+  let m;
+  if (m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/))
+    return { t: 'f', src: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0&modestbranding=1' };
+  if (m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/))
+    return { t: 'f', src: 'https://player.vimeo.com/video/' + m[1] };
+  if (/\.(mp4|webm|ogg)(\?|$)/i.test(u)) return { t: 'v', src: u };
+  return null;
+}
+function renderLec() {
+  const g = $('lecGrade').value;
+  const L = LECTURES.filter(x => g === 'all' || x.g === g);
+  $('lecList').innerHTML = L.length ? L.map(x =>
+    `<div class="card course-card" style="display:flex">
+      <div>
+        <span class="course-tag">${esc(RAW[x.g] ? RAW[x.g][0] : '')}</span>
+        <h3>${esc(x.title)}</h3>
+        <p>${esc(x.t)}</p>
+      </div>
+      <div class="course-footer" style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:1rem;margin-top:auto">
+        <span style="font-weight:800;color:var(--gold)">${WATCH.has(x.id) ? '✓ شاهدتها' : ''}</span>
+        <button class="btn btn-primary btn-sm" onclick="openVideo(${LECTURES.indexOf(x)})">▶️ شاهد</button>
+      </div>
+    </div>`
+  ).join('') : '<div class="card" style="grid-column:1/-1;text-align:center"><div style="font-size:2.2rem">🎬</div><p><strong>لا توجد محاضرات منشورة بعد</strong></p><p style="color:var(--text-muted)">سيرفع المعلم المحاضرات هنا قريبًا.</p></div>';
+}
+let cl = null;
+function openVideo(i) {
+  const x = LECTURES[i], e = x && embed(x.url);
+  if (!e) { showToast('رابط المحاضرة غير صالح'); return; }
+  cl = x;
+  $('vTitle').textContent = x.title;
+  const sg = $('vStage');
+  sg.innerHTML = '';
+  if (e.t === 'f') {
+    const f = document.createElement('iframe');
+    f.src = e.src; f.allow = 'autoplay;encrypted-media;picture-in-picture;fullscreen';
+    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    sg.appendChild(f);
+    $('vSpeed').innerHTML = '<span style="color:var(--text-muted);font-size:.86rem">لا يظهر؟ </span><a class="btn btn-outline btn-sm" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="' + esc(x.url) + '">افتحه على يوتيوب ↗</a>';
+  } else {
+    const v = document.createElement('video'), pos = st.get('m_pos', {});
+    v.src = e.src; v.controls = true; v.controlsList = 'nodownload'; v.preload = 'metadata';
+    v.addEventListener('contextmenu', ev => ev.preventDefault());
+    v.addEventListener('loadedmetadata', () => { if (pos[x.id]) v.currentTime = pos[x.id]; });
+    v.addEventListener('timeupdate', () => {
+      pos[x.id] = Math.floor(v.currentTime);
+      st.set('m_pos', pos);
+      if (v.duration && v.currentTime / v.duration > 0.9 && !WATCH.has(x.id)) markWatched(true);
+    });
+    sg.appendChild(v);
+    $('vSpeed').innerHTML = [0.75, 1, 1.25, 1.5, 2].map(r =>
+      `<button class="btn btn-outline btn-sm" style="margin:.12rem" onclick="document.querySelector('#vStage video').playbackRate=${r}">${r}×</button>`
+    ).join('');
+  }
+  const w = document.createElement('div');
+  w.className = 'vmark';
+  w.textContent = S.name + ' · ' + S.grade;
+  sg.appendChild(w);
+  const nt = st.get('m_notes', {});
+  $('vNotes').value = nt[x.id] || '';
+  $('vNotes').oninput = () => { nt[x.id] = $('vNotes').value; st.set('m_notes', nt); };
+  vBtn();
+  openModal('vidModal');
+}
+function vBtn() { $('vDone').textContent = WATCH.has(cl.id) ? '✓ تمت المشاهدة (إلغاء)' : 'أنهيت المشاهدة ✓'; }
+function markWatched(on) {
+  on ? WATCH.add(cl.id) : WATCH.delete(cl.id);
+  if (on) markStudyActivity();
+  st.set('m_watched', [...WATCH]);
+  vBtn(); renderLec(); renderAch(); refreshUpgradePanel();
+}
+function toggleWatched() { markWatched(!WATCH.has(cl.id)); }
+new MutationObserver(() => {
+  if (!$('vidModal').classList.contains('open')) $('vStage').innerHTML = '';
+}).observe($('vidModal'), { attributes: true, attributeFilter: ['class'] });
+$('lecGrade').onchange = renderLec;
+
+/* ===================== TOOLS MODAL ===================== */
+const toolHome = $('tab-ai').parentElement;
+document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+function openTool(id, t) {
+  const body = $('toolBody');
+  [...body.children].forEach(c => { c.classList.remove('active'); toolHome.appendChild(c); });
+  $('toolTitle').textContent = t;
+  const pn = $(id);
+  pn.classList.add('active');
+  body.appendChild(pn);
+  openModal('toolModal');
+  if (id === 'tab-cards') loadNextCard();
+}
+
+/* ===================== LEGENDARY EFFECTS ENGINE ===================== */
+(function(){
+  const s = document.createElement('style');
+  s.textContent = '@keyframes flashOut{from{opacity:1}to{opacity:0}}';
+  document.head.appendChild(s);
+})();
+
+// Cursor glow follower
+(function(){
+  const glow = document.getElementById('cursorGlow');
+  if (!glow || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let mx = -999, my = -999;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  function tick() {
+    glow.style.left = mx + 'px';
+    glow.style.top = my + 'px';
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+// Sparkle burst at point
+function sparkleAt(x, y, count = 10) {
+  const icons = ['✨', '⭐', '💫', '🌟'];
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('span');
+    s.className = 'sparkle';
+    s.textContent = icons[i % icons.length];
+    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+    const dist = 40 + Math.random() * 60;
+    s.style.setProperty('--sx', Math.cos(angle) * dist + 'px');
+    s.style.setProperty('--sy', Math.sin(angle) * dist + 'px');
+    s.style.left = x + 'px';
+    s.style.top = y + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1300);
+  }
+}
+
+// Glow ring at point
+function ringAt(x, y) {
+  const r = document.createElement('div');
+  r.className = 'glow-ring';
+  r.style.left = x + 'px';
+  r.style.top = y + 'px';
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 750);
+}
+
+// Score points fly up
+function flyScore(pts, x, y) {
+  if (!pts) return;
+  const el = document.createElement('div');
+  el.className = 'score-fly';
+  el.textContent = '+' + pts;
+  el.style.left = (x || window.innerWidth / 2) + 'px';
+  el.style.top = (y || window.innerHeight / 2) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1100);
+}
+
+// Canvas particle system for celebrations
+const particleCanvas = document.getElementById('particles');
+const pCtx = particleCanvas ? particleCanvas.getContext('2d') : null;
+let particles = [];
+function resizeCanvas() {
+  if (!particleCanvas) return;
+  particleCanvas.width = window.innerWidth;
+  particleCanvas.height = window.innerHeight;
+}
+if (particleCanvas) {
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+}
+function spawnParticles(cx, cy, n = 60) {
+  const colors = ['#f59e0b', '#3b82f6', '#a78bfa', '#10b981', '#f472b6', '#fbbf24', '#60a5fa'];
+  for (let i = 0; i < n; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 2 + Math.random() * 7;
+    particles.push({
+      x: cx, y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 2,
+      life: 1,
+      decay: 0.012 + Math.random() * 0.015,
+      color: colors[i % colors.length],
+      size: 2 + Math.random() * 4
+    });
+  }
+}
+function updateParticles() {
+  if (!pCtx || !particles.length) { requestAnimationFrame(updateParticles); return; }
+  pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+  particles = particles.filter(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.12; // gravity
+    p.life -= p.decay;
+    if (p.life <= 0) return false;
+    pCtx.globalAlpha = p.life;
+    pCtx.fillStyle = p.color;
+    pCtx.beginPath();
+    pCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+    pCtx.fill();
+    return true;
+  });
+  pCtx.globalAlpha = 1;
+  requestAnimationFrame(updateParticles);
+}
+updateParticles();
+
+// 3D tilt on cards
+function initTilt() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(pointer: coarse)').matches) return; // skip touch
+  document.querySelectorAll('.card, .tool, .stat-box').forEach(card => {
+    card.classList.add('tilt-card');
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px) scale(1.02)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+setTimeout(initTilt, 600);
+
+// Sparkle on major button clicks
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.btn-gold, .btn-primary, .tool');
+  if (btn) {
+    const r = btn.getBoundingClientRect();
+    sparkleAt(r.left + r.width / 2, r.top + r.height / 2, 8);
+  }
+}, { passive: true });
+
+function celebrate(e, t, m) {
+  $('celebEmo').textContent = e;
+  $('celebT').textContent = t;
+  $('celebM').textContent = m;
+  openModal('celebModal');
+
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+
+  // Canvas particle explosion
+  spawnParticles(cx, cy, 80);
+  setTimeout(() => spawnParticles(cx * 0.3, cy * 0.4, 30), 150);
+  setTimeout(() => spawnParticles(cx * 1.6, cy * 0.5, 30), 250);
+
+  // Emoji confetti
+  const emojis = ['🎉', '✨', '⭐', '🌊', '🏆', '💫', '🔥', '👏', '🌟', '💎', '🚀', '👑'];
+  for (let i = 0; i < 55; i++) {
+    const c = document.createElement('span');
+    c.className = 'conf';
+    c.textContent = emojis[i % emojis.length];
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.fontSize = (1 + Math.random() * 1.4) + 'rem';
+    c.style.animationDelay = (Math.random() * 0.8) + 's';
+    c.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4200);
+  }
+
+  // Screen flash
+  const flash = document.createElement('div');
+  flash.style.cssText = 'position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,rgba(245,158,11,0.3),rgba(59,130,246,0.1),transparent 70%);z-index:450;pointer-events:none;animation:flashOut 0.9s ease forwards';
+  document.body.appendChild(flash);
+  setTimeout(() => flash.remove(), 950);
+
+  // Rings
+  ringAt(cx, cy);
+  setTimeout(() => ringAt(cx, cy), 200);
+}
+
+// Enhance addPoints with fly score
+const _origAddPoints = typeof addPoints === 'function' ? addPoints : null;
+// We'll wrap after addPoints is defined - use mutation approach
+const _apWait = setInterval(() => {
+  if (typeof addPoints === 'function' && !addPoints._enhanced) {
+    const original = addPoints;
+    window.addPoints = function(n) {
+      original(n);
+      if (n > 0) {
+        flyScore(n, window.innerWidth / 2, window.innerHeight * 0.35);
+        if (n >= 20) {
+          ringAt(window.innerWidth / 2, window.innerHeight * 0.4);
+          sparkleAt(window.innerWidth / 2, window.innerHeight * 0.4, 12);
+        }
+      }
+    };
+    window.addPoints._enhanced = true;
+    clearInterval(_apWait);
+  }
+}, 100);
+
+/* Close buttons */
+document.querySelectorAll('.modal-box').forEach(b => {
+  const m = b.parentElement;
+  const x = document.createElement('button');
+  x.className = 'x'; x.type = 'button'; x.textContent = '✕';
+  x.setAttribute('aria-label', 'إغلاق');
+  x.onclick = () => m.id === 'examModal' ? closeExam() : m.classList.remove('open');
+  b.prepend(x);
+});
+
+/* ===================== FILTER & SEARCH ===================== */
+function filterCourses(g, btn) {
+  document.querySelectorAll('.filter-bar .btn').forEach(b => b.className = 'btn btn-outline');
+  btn.className = 'btn btn-primary';
+  document.querySelectorAll('.course-card').forEach(c => {
+    c.style.display = (g === 'all' || c.dataset.grade === g) ? 'flex' : 'none';
+  });
+}
+
+function sitems() {
+  const a = [];
+  Object.entries(RAW).forEach(([g, [n, txt]]) => {
+    txt.split(';').forEach(x => {
+      x.split('|')[1].split(',').forEach(t => {
+        a.push({
+          k: '📘', t, sub: n,
+          f: () => {
+            if (LES[t]) openLesson(g + '|' + t);
+            else { $('courses').scrollIntoView({ behavior: 'smooth' }); showToast('الدرس «' + t + '» في قائمة المنهج'); }
+          }
+        });
+      });
+    });
+  });
+  [['🧩', 'الإعراب التفاعلي', 'tab-ai'], ['📖', 'المعجم المصغّر', 'tab-dict'],
+   ['✍️', 'فحص التعبير', 'tab-essay'], ['🗂️', 'بطاقات متباعدة', 'tab-cards'],
+   ['⏱️', 'مؤقت المذاكرة', 'tab-code']].forEach(([k, t, id]) =>
+    a.push({ k, t, sub: 'أداة', f: () => openTool(id, k + ' ' + t) })
+  );
+  a.push({ k: '📝', t: 'امتحان مؤقت', sub: 'أداة', f: () => startExam('full') });
+  a.push({ k: '🔁', t: 'راجع أخطائي', sub: 'أداة', f: () => startExam('wrong') });
+  a.push({ k: '🎯', t: 'تدريب نقاط الضعف', sub: 'أداة', f: () => startExam('weak') });
+  LECTURES.forEach((l, i) => a.push({ k: '🎬', t: l.title, sub: 'محاضرة', f: () => openVideo(i) }));
+  return a;
+}
+function rs() {
+  const q = $('sq').value.trim();
+  const L = sitems().filter(x => !q || x.t.includes(q)).slice(0, 8);
+  const r = $('sr');
+  r.innerHTML = '';
+  L.forEach(x => {
+    const b = document.createElement('button');
+    b.className = 'sres'; b.type = 'button';
+    b.textContent = x.k + ' ' + x.t + ' — ' + x.sub;
+    b.onclick = () => { closeModal('searchModal'); x.f(); };
+    r.appendChild(b);
+  });
+  if (!L.length) r.textContent = 'لا نتائج.';
+}
+function openSearch() {
+  openModal('searchModal');
+  $('sq').value = '';
+  rs();
+  setTimeout(() => $('sq').focus(), 60);
+}
+$('sq').oninput = rs;
+
+/* ===================== PROFILE ===================== */
+function openProfile() {
+  const pct = total ? Math.round(100 * done.size / total) : 0;
+  const pts = getPoints();
+  const k = st.get('m_streak', { n: 0 });
+  $('pName').textContent = S.name;
+  $('ringT').textContent = '0%';
+  $('ring').setAttribute('stroke-dashoffset', 390);
+  $('pStats').innerHTML = `
+    <p>${esc(S.grade)}</p>
+    <p>النقاط: <strong style="color:var(--gold)">${pts}</strong> · المستوى: <strong>${Math.floor(pts / 200) + 1}</strong></p>
+    <p>أيام متتالية: <strong>${k.n || 0}</strong></p>
+    <p>الدروس: ${done.size} من ${total} · المحاضرات: ${WATCH.size}</p>
+  `;
+  openModal('profModal');
+  setTimeout(() => {
+    $('ring').setAttribute('stroke-dashoffset', 390 * (1 - pct / 100));
+    $('ringT').textContent = pct + '%';
+  }, 120);
+}
+
+/* ===================== UPGRADE PANEL ===================== */
+function dayKey() { return new Date().toISOString().slice(0, 10); }
+function recordTodayLesson() {
+  const d = dayKey(), v = st.get('m_today', { d, n: 0 });
+  if (v.d !== d) { v.d = d; v.n = 0; }
+  v.n++;
+  st.set('m_today', v);
+  refreshUpgradePanel();
+  tryCompleteChallenge('lesson');
+}
+function refreshUpgradePanel() {
+  const pct = total ? Math.round(done.size / total * 100) : 0;
+  const goal = Math.max(1, Math.min(20, Number(st.get('m_goal', 2)) || 2));
+  const today = st.get('m_today', { d: dayKey(), n: 0 });
+  const n = today.d === dayKey() ? today.n : 0;
+  $('overallPct').textContent = pct + '%';
+  $('overallBar').style.width = pct + '%';
+  $('dailyGoal').value = goal;
+  $('todayCount').textContent = n + ' / ' + goal;
+  $('todayBar').style.width = Math.min(100, n / goal * 100) + '%';
+  $('reviewCount').textContent = W.size;
+  $('lectureCount').textContent = (LECTURES.length ? Math.round(WATCH.size / LECTURES.length * 100) : 0) + '%';
+}
+$('dailyGoal').addEventListener('change', e => {
+  const v = Math.max(1, Math.min(20, Number(e.target.value) || 2));
+  st.set('m_goal', v);
+  e.target.value = v;
+  refreshUpgradePanel();
+  showToast('تم تحديث هدفك اليومي.');
+});
+
+/* Backup */
+const backupKeys = ['m_theme', 'm_student', 'm_wrong', 'm_watched', 'm_done', 'm_exam', 'm_best', 'm_streak', 'm_exams', 'm_pos', 'm_notes', 'm_goal', 'm_today', 'm_welcome', 'm_extra_pts', 'm_badges', 'm_cards', 'm_challenge', 'm_challenges_done'];
+function exportProgress() {
+  const data = { app: 'المحيط العربي برو', version: 3, exportedAt: new Date().toISOString(), data: {} };
+  backupKeys.forEach(k => { const raw = localStorage.getItem(k); if (raw !== null) data.data[k] = raw; });
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'نسخة-المحيط-العربي-برو-' + dayKey() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast('تم تجهيز النسخة الاحتياطية.');
+}
+$('backupFile').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { showToast('حجم الملف أكبر من الحد.'); e.target.value = ''; return; }
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data.data || typeof data.data !== 'object') throw new Error('invalid');
+    if (!confirm('سيتم استبدال بيانات المنصة الحالية. هل تريد المتابعة؟')) return;
+    backupKeys.forEach(k => localStorage.removeItem(k));
+    for (const [k, v] of Object.entries(data.data)) {
+      if (typeof v === 'string') localStorage.setItem(k, v);
+    }
+    showToast('تمت الاستعادة. جاري التحديث...');
+    setTimeout(() => location.reload(), 700);
+  } catch {
+    showToast('ملف النسخة غير صالح.');
+  } finally {
+    e.target.value = '';
+  }
+});
+function resetProgress() {
+  if (!confirm('هل أنت متأكد؟ سيتم حذف التقدم والنتائج والملاحظات.')) return;
+  if (!confirm('تأكيد أخير: لا يمكن التراجع دون نسخة احتياطية.')) return;
+  backupKeys.filter(k => k !== 'm_theme' && k !== 'm_student').forEach(k => localStorage.removeItem(k));
+  location.reload();
+}
+function printProgress() {
+  const pts = getPoints();
+  const best = st.get('m_best', {});
+  const lines = [
+    ['الاسم', S.name], ['الصف', S.grade],
+    ['المستوى', Math.floor(pts / 200) + 1],
+    ['النقاط', pts],
+    ['إنجاز المنهج', done.size + ' من ' + total],
+    ['المحاضرات', WATCH.size + ' من ' + LECTURES.length],
+    ['أسئلة للمراجعة', W.size],
+    ['أيام الاستمرار', st.get('m_streak', { n: 0 }).n || 0],
+    ...Object.keys(BN).map(k => ['أفضل نتيجة ' + BN[k], best[k] == null ? 'لم تبدأ' : best[k] + ' من ' + Q[k].length])
+  ];
+  const w = window.open('', '_blank', 'width=700,height=800');
+  if (!w) { showToast('اسمح بالنوافذ المنبثقة.'); return; }
+  const escP = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>ملخص المحيط العربي برو</title>
+    <style>body{font-family:Tahoma,Arial;padding:30px;color:#172033}h1{color:#075985}table{border-collapse:collapse;width:100%}td{padding:12px;border-bottom:1px solid #ddd}td:first-child{font-weight:bold;width:40%}</style>
+    <h1>ملخص تقدم — المحيط العربي برو</h1>
+    <p>تاريخ التقرير: ${new Date().toLocaleDateString('ar-EG')}</p>
+    <table>${lines.map(x => '<tr><td>' + escP(x[0]) + '</td><td>' + escP(x[1]) + '</td></tr>').join('')}</table>
+    <p>تم إنشاء هذا التقرير من بيانات الجهاز.</p>
+    <script>window.onload=()=>window.print()<\/script></html>`);
+  w.document.close();
+}
+
+/* ===================== MISC ===================== */
+function countUp(el, n) {
+  if (!n) { el.textContent = n; return; }
+  let c = 0;
+  const k = Math.max(1, Math.ceil(n / 28));
+  const h = setInterval(() => {
+    c = Math.min(n, c + k);
+    el.textContent = c;
+    if (c >= n) clearInterval(h);
+  }, 35);
+}
+
+/* Typed */
+(function () {
+  const P = ['تعلّم النحو بسهولة وذكاء', 'بطاقات استذكار متباعدة', 'حلل نقاط ضعفك فورًا', 'تحدي يومي + شارات وإنجازات', 'تابع مستواك يومًا بيوم'];
+  const el = $('typed');
+  let i = 0, j = 0, d = 1;
+  function tk() {
+    const w = P[i];
+    j += d;
+    el.textContent = w.slice(0, j);
+    let t = 85;
+    if (d === 1 && j === w.length) { d = -1; t = 1500; }
+    else if (d === -1 && j === 0) { d = 1; i = (i + 1) % P.length; t = 280; }
+    setTimeout(tk, t);
+  }
+  tk();
+})();
+
+/* Reveal */
+document.documentElement.classList.add('js');
+const io = 'IntersectionObserver' in window
+  ? new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.08 })
+  : null;
+document.querySelectorAll('.section-title, .card, .step, .tool').forEach((el, i) => {
+  el.classList.add('reveal');
+  if (el.classList.contains('tool')) el.style.animationDelay = (i % 8) * 60 + 'ms';
+  io ? io.observe(el) : el.classList.add('in');
+});
+
+/* Scroll progress + top btn */
+document.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  $('scrollProgress').style.width = (100 * h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1)) + '%';
+  $('topBtn').style.display = h.scrollTop > 480 ? 'grid' : 'none';
+}, { passive: true });
+
+/* ========== EPIC SPLASH ENGINE ========== */
+(function epicSplash() {
+  document.body.classList.add('splash-wait');
+  // Burst particles behind logo
+  const box = document.getElementById('spParticles');
+  if (box) {
+    for (let i = 0; i < 28; i++) {
+      const d = document.createElement('span');
+      d.className = 'sp-dot';
+      const angle = (Math.PI * 2 * i) / 28;
+      const dist = 80 + Math.random() * 140;
+      d.style.left = '50%';
+      d.style.top = '50%';
+      d.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      d.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      d.style.background = ['#f59e0b', '#3b82f6', '#a78bfa', '#60a5fa', '#fbbf24'][i % 5];
+      d.style.animationDelay = (0.3 + Math.random() * 0.8) + 's';
+      d.style.width = d.style.height = (3 + Math.random() * 5) + 'px';
+      box.appendChild(d);
+    }
+  }
+  // Finish: reveal site + show login/welcome card immediately
+  setTimeout(() => {
+    document.body.classList.remove('splash-wait');
+    document.body.classList.add('splash-done');
+    if (typeof spawnParticles === 'function') {
+      spawnParticles(window.innerWidth / 2, window.innerHeight * 0.35, 40);
+    }
+    // بطاقة الدخول تظهر مباشرة بعد الافتتاح
+    setTimeout(() => {
+      if (!st.get('m_welcome', 0)) {
+        openModal('welcomeModal');
+        st.set('m_welcome', 1);
+      } else {
+        openModal('authModal');
+      }
+    }, 220);
+  }, 2800);
+  setTimeout(() => {
+    const e = document.getElementById('splash');
+    if (e) e.remove();
+  }, 4000);
+})();
+
+/* Init */
+showStudent();
+showSamp();
+examUI();
+loadQuiz();
+prog();
+renderLec();
+refreshStreak();
+updateLevelUI();
+renderChallenge();
+updateSmartInsights();
+/* ملاحظة: بطاقة الدخول تُفتح من محرّك الافتتاح بعد انتهاء السبلاش */
+</script>
+</body>
+</html>
