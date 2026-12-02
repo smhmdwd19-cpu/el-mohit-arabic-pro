@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحيط العربي برو | أبحر نحو التفوق</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --border: #e2e8f0;
+  }
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #38bdf8;
+    --primary-dark: #0284c7;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); transition: 0.3s; line-height: 1.6; }
+  header { background: var(--card); border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+  .logo { font-size: 1.4rem; font-weight: bold; color: var(--primary); }
+  nav { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  nav a { text-decoration: none; color: var(--text); font-weight: 500; cursor: pointer; }
+  nav a:hover { color: var(--primary); }
+  button { background: var(--primary); color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+  button:hover { background: var(--primary-dark); }
+  button.secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  button.secondary:hover { background: var(--border); }
+  .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+  .hero { text-align: center; padding: 3rem 1rem; background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border-radius: 16px; margin-bottom: 2rem; }
+  .hero h1 { margin: 0.5rem 0; font-size: 2.2rem; }
+  .badge { background: rgba(255,255,255,0.2); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 2rem 0; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.03); }
+  .stat-card { text-align: center; }
+  .stat-card h3 { font-size: 1.8rem; color: var(--primary); margin: 0; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+  .section-title { border-right: 4px solid var(--primary); padding-right: 0.75rem; margin: 2rem 0 1rem; }
+  .tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tab-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .lesson-item { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem; border-bottom: 1px solid var(--border); }
+  .lesson-item:last-child { border-bottom: none; }
+  .word-chip { display: inline-block; padding: 0.3rem 0.6rem; margin: 0.2rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+  .word-chip:hover { border-color: var(--primary); color: var(--primary); }
+  input, select, textarea { width: 100%; padding: 0.6rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-bottom: 0.8rem; }
+  .progress-bar { width: 100%; height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; margin: 0.5rem 0; }
+  .progress-fill { height: 100%; background: var(--success); width: 0%; transition: 0.4s; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 200; }
+  .modal-content { background: var(--card); padding: 2rem; border-radius: 12px; max-width: 450px; width: 90%; }
+  footer { text-align: center; padding: 2rem; color: var(--muted); border-top: 1px solid var(--border); margin-top: 3rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌊 المحيط العربي برو</div>
+  <nav>
+    <a href="#curriculum">المنهج</a>
+    <a href="#dashboard">مختبر التفوق</a>
+    <a href="#tools">الأدوات الذكية</a>
+    <a href="#quiz">بنك الأسئلة</a>
+    <button class="secondary" onclick="toggleTheme()" id="themeBtn">☀ نهاري</button>
+    <button class="secondary" onclick="openProfile()">👤 بياناتي</button>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <span class="badge">✨ النسخة الأسطورية — حركات وإبداع 2026</span>
+    <h1>أبحِر في المحيط العربي نحو الدرجة النهائية</h1>
+    <p>منصة ذكية متكاملة: تتبع تقدّم لحظي، إعراب تفاعلي، بطاقات استذكار متباعدة، بنك أسئلة تكيّفي — كلها مجانية وعلى جهازك.</p>
+    <div style="margin-top:1.5rem;">
+      <button onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})" style="background:#fff;color:var(--primary-dark);">ادخل مختبر التفوق الذكي</button>
+      <button onclick="document.getElementById('curriculum').scrollIntoView({behavior:'smooth'})" style="background:rgba(255,255,255,0.2);margin-right:0.5rem;">استكشف المنهج</button>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="card stat-card"><h3 id="statLessons">6</h3><p>درسًا تفاعليًا</p></div>
+    <div class="card stat-card"><h3 id="statQuestions">5</h3><p>سؤالًا بشرح</p></div>
+    <div class="card stat-card"><h3 id="statCards">4</h3><p>بطاقة استذكار</p></div>
+    <div class="card stat-card"><h3>مجانًا</h3><p>بدون اشتراك</p></div>
+  </div>
+
+  <!-- لوحة الطالب -->
+  <h2 class="section-title" id="dashboard">🎓 لوحة الطالب ومختبر التفوق</h2>
+  <div class="card" style="margin-bottom:2rem;">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center;">
+      <div>
+        <h3 style="margin:0;">مرحباً بك يا <span id="userNameDisplay" style="color:var(--primary);">طالب المحيط</span></h3>
+        <small id="userGradeDisplay" style="color:var(--muted);">الصف الثالث الثانوي</small>
+      </div>
+      <div>
+        <span>🏆 <strong id="userPoints">0</strong> نقطة</span> | 
+        <span>المستوى <strong id="userLevel">1</strong></span>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="levelBar"></div></div>
+    
+    <div class="stats-grid" style="margin-top:1rem;">
+      <div class="card" style="padding:1rem;text-align:center;">
+        <strong id="progressPercent" style="font-size:1.4rem;color:var(--success);">0%</strong>
+        <div>إنجاز المنهج</div>
+      </div>
+      <div class="card" style="padding:1rem;text-align:center;">
+        <strong id="completedCount" style="font-size:1.4rem;color:var(--primary);">0 / 6</strong>
+        <div>الدروس المكتملة</div>
+      </div>
+      <div class="card" style="padding:1rem;text-align:center;">
+        <button class="secondary" onclick="exportData()">⬇ نسخة احتياطية</button>
+        <button class="secondary" onclick="resetData()" style="color:var(--danger);margin-top:0.3rem;">إعادة ضبط</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- المنهج -->
+  <h2 class="section-title" id="curriculum">📚 منهج الثانوية العامة</h2>
+  <div class="card">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterLessons('all', this)">الكل</button>
+      <button class="tab-btn" onclick="filterLessons('1', this)">الأول الثانوي</button>
+      <button class="tab-btn" onclick="filterLessons('2', this)">الثاني الثانوي</button>
+      <button class="tab-btn" onclick="filterLessons('3', this)">الثالث الثانوي</button>
+    </div>
+    <div id="lessonsList"></div>
+  </div>
+
+  <!-- الأدوات الذكية -->
+  <h2 class="section-title" id="tools">🧰 الأدوات اللغوية التفاعلية</h2>
+  <div class="grid-2">
+    <!-- الإعراب التفاعلي -->
+    <div class="card">
+      <h3>🧩 الإعراب التفاعلي</h3>
+      <p style="color:var(--muted);font-size:0.9rem;">اضغط على أي كلمة لترى إعرابها التفصيلي:</p>
+      <div id="irabSentence" style="margin:1rem 0;"></div>
+      <div id="irabResult" style="padding:0.8rem;background:var(--bg);border-radius:8px;min-height:50px;">اختر كلمة من الأعلى...</div>
+    </div>
+
+    <!-- المعجم اللغوي -->
+    <div class="card">
+      <h3>📖 المعجم اللغوي الفوري</h3>
+      <p style="color:var(--muted);font-size:0.9rem;">جرّب: السؤدد، يرنو، عزيمة، بصيرة، إباء</p>
+      <div style="display:flex;gap:0.5rem;">
+        <input type="text" id="dictInput" placeholder="اكتب الكلمة هنا...">
+        <button onclick="searchDict()">بحث</button>
+      </div>
+      <div id="dictResult" style="padding:0.8rem;background:var(--bg);border-radius:8px;min-height:50px;">النتيجة ستظهر هنا...</div>
+    </div>
+
+    <!-- بطاقات الاستذكار -->
+    <div class="card">
+      <h3>🗂 بطاقات الاستذكار المتباعدة</h3>
+      <div id="flashcardBox" style="padding:1rem;background:var(--bg);border-radius:8px;text-align:center;">
+        <h4 id="fcQuestion">ما إعراب الاسم الواقع بعد «لولا»؟</h4>
+        <p id="fcAnswer" style="display:none;color:var(--success);font-weight:bold;">يُعرب مبتدأ مرفوعًا، وخبره محذوف وجوبًا تقديره «موجود».</p>
+        <button class="secondary" onclick="toggleCardAnswer()" id="fcToggleBtn">اضغط لرؤية الإجابة</button>
+      </div>
+      <div style="display:flex;gap:0.5rem;justify-content:center;margin-top:1rem;">
+        <button onclick="nextCard(5)" style="background:var(--danger);">😕 صعبة</button>
+        <button onclick="nextCard(10)" style="background:var(--accent);">😐 متوسطة</button>
+        <button onclick="nextCard(15)" style="background:var(--success);">😊 سهلة</button>
+      </div>
+    </div>
+
+    <!-- مؤقت بومودورو -->
+    <div class="card" style="text-align:center;">
+      <h3>⏱ مؤقت المذاكرة (Pomodoro)</h3>
+      <p style="color:var(--muted);font-size:0.9rem;">25 دقيقة تركيز متواصل</p>
+      <div id="timerDisplay" style="font-size:2.5rem;font-weight:bold;margin:1rem 0;color:var(--primary);">25:00</div>
+      <button onclick="startTimer()">بدء</button>
+      <button class="secondary" onclick="resetTimer()">إعادة ضبط</button>
+    </div>
+  </div>
+
+  <!-- بنك الأسئلة -->
+  <h2 class="section-title" id="quiz">🧠 بنك الأسئلة التكيّفي</h2>
+  <div class="card">
+    <div id="quizContainer"></div>
+    <button onclick="submitQuiz()" style="margin-top:1rem;">تصحيح الإجابات</button>
+    <div id="quizScore" style="margin-top:1rem;font-weight:bold;"></div>
+  </div>
+</div>
+
+<!-- نافذة بيانات الطالب -->
+<div class="modal" id="profileModal">
+  <div class="modal-content">
+    <h3>👤 بيانات الطالب</h3>
+    <label>الاسم:</label>
+    <input type="text" id="inputName" placeholder="اكتب اسمك...">
+    <label>الصف الدراسي:</label>
+    <select id="inputGrade">
+      <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+      <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+      <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+    </select>
+    <div style="display:flex;gap:0.5rem;justify-content:flex-end;">
+      <button class="secondary" onclick="closeProfile()">إغلاق</button>
+      <button onclick="saveProfile()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>🌊 منصة المحيط العربي برو — جميع الحقوق محفوظة © 2026</p>
+  <p>بيئة تعليمية ذكية تعمل محليًا على جهازك بدون خادم</p>
+</footer>
+
+<script>
+  // البيانات الأساسية
+  const lessonsData = [
+    { id: 1, title: "الاستعارة المكنية والتصريحية (بلاغة)", grade: "1" },
+    { id: 2, title: "كان وأخواتها التامة والناقصة (نحو)", grade: "1" },
+    { id: 3, title: "إعراب الفعل المضارع ونصبه وجزمه (نحو)", grade: "2" },
+    { id: 4, title: "المعلقات في العصر الجاهلي (أدب)", grade: "2" },
+    { id: 5, title: "المشتقات العاملة وإعمالها (نحو)", grade: "3" },
+    { id: 6, title: "مدرسة الإحياء والبعث (أدب)", grade: "3" }
+  ];
+
+  const irabWords = [
+    { word: "العلمُ", info: "مبتدأ مرفوع وعلامة رفعه الضمة الظاهرة." },
+    { word: "نورٌ", info: "خبر المبتدأ مرفوع وعلامة رفعه الضمة الظاهرة." },
+    { word: "يهدي", info: "فعل مضارع مرفوع وعلامة رفعه الضمة المقدرة، والفاعل ضمير مستتر تقديره هو." },
+    { word: "العقولَ", info: "مفعول به منصوب وعلامة نصبه الفتحة الظاهرة." }
+  ];
+
+  const dictionary = {
+    "السؤدد": "المجد والشرف والسيادة، والمضاد: الذل والهوان.",
+    "يرنو": "يديم النظر في سكون وطموح، الجذر: (ر ن و).",
+    "عزيمة": "إرادة قوية وصبر على الشدائد، الجمع: عزائم.",
+    "بصيرة": "فطنة وإدراك عميق للأمور، الجمع: بصائر.",
+    "إباء": "عزة نفس ورفض للذل والضيم."
+  };
+
+  const flashcards = [
+    { q: "ما إعراب الاسم الواقع بعد «لولا»؟", a: "يُعرب مبتدأ مرفوعًا، وخبره محذوف وجوبًا تقديره «موجود»." },
+    { q: "ما نوع «واو» في: «حضر المعلمون»؟", a: "واو الجماعة / علامة رفع جمع المذكر السالم." },
+    { q: "ما سر جمال التشبيه البليغ؟", a: "التشخيص أو التجسيم أو التوضيح حسب طرفي التشبيه." },
+    { q: "متى يُجزم المضارع في جواب الطلب؟", a: "إذا سبقه أمر أو نهي وكان مترتبًا عليه ومحبوبًا." }
+  ];
+
+  const quizQuestions = [
+    { q: "1. «أصبح الجو معتدلاً». ما إعراب كلمة (معتدلاً)؟", options: ["حال منصوبة", "خبر أصبح منصوب", "مفعول به"], ans: 1 },
+    { q: "2. «يا مصريون اتحدوا». نوع المنادى هنا:", options: ["نكرة مقصودة", "نكرة غير مقصودة", "مضاف"], ans: 0 },
+    { q: "3. «الكتاب خير جليس». نوع الصورة البيانية:", options: ["استعارة مكنية", "تشبيه بليغ", "مجاز مرسل"], ans: 1 }
+  ];
+
+  // حالة التطبيق المحفوظة
+  let state = JSON.parse(localStorage.getItem('almoheet_state')) || {
+    name: "طالب المحيط",
+    grade: "الصف الثالث الثانوي",
+    points: 0,
+    completedLessons: [],
+    dark: false
+  };
+
+  let currentCard = 0;
+  let timerInterval = null;
+  let timeLeft = 25 * 60;
+
+  function saveState() {
+    localStorage.setItem('almoheet_state', JSON.stringify(state));
+    updateUI();
+  }
+
+  function updateUI() {
+    document.getElementById('userNameDisplay').textContent = state.name;
+    document.getElementById('userGradeDisplay').textContent = state.grade;
+    document.getElementById('userPoints').textContent = state.points;
+    const level = Math.floor(state.points / 200) + 1;
+    document.getElementById('userLevel').textContent = level;
+    document.getElementById('levelBar').style.width = ((state.points % 200) / 200 * 100) + "%";
+
+    const total = lessonsData.length;
+    const done = state.completedLessons.length;
+    document.getElementById('completedCount').textContent = `${done} / ${total}`;
+    document.getElementById('progressPercent').textContent = Math.round((done / total) * 100) + "%";
+
+    if (state.dark) {
+      document.body.classList.add('dark');
+      document.getElementById('themeBtn').textContent = "🌙 ليلي";
+    } else {
+      document.body.classList.remove('dark');
+      document.getElementById('themeBtn').textContent = "☀ نهاري";
+    }
+  }
+
+  function renderLessons(filter = 'all') {
+    const container = document.getElementById('lessonsList');
+    container.innerHTML = '';
+    lessonsData.filter(l => filter === 'all' || l.grade === filter).forEach(lesson => {
+      const isDone = state.completedLessons.includes(lesson.id);
+      const div = document.createElement('div');
+      div.className = 'lesson-item';
+      div.innerHTML = `
+        <span style="${isDone ? 'text-decoration:line-through;color:var(--muted);' : ''}">${lesson.title}</span>
+        <button class="${isDone ? 'secondary' : ''}" onclick="toggleLesson(${lesson.id})">
+          ${isDone ? '✓ مكتمل' : 'إتمام الدرس'}
+        </button>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function filterLessons(grade, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderLessons(grade);
+  }
+
+  function toggleLesson(id) {
+    if (state.completedLessons.includes(id)) {
+      state.completedLessons = state.completedLessons.filter(item => item !== id);
+      state.points = Math.max(0, state.points - 20);
+    } else {
+      state.completedLessons.push(id);
+      state.points += 20;
+    }
+    saveState();
+    renderLessons();
+  }
+
+  function initIrab() {
+    const box = document.getElementById('irabSentence');
+    irabWords.forEach(item => {
+      const span = document.createElement('span');
+      span.className = 'word-chip';
+      span.textContent = item.word;
+      span.onclick = () => {
+        document.getElementById('irabResult').innerHTML = `<strong>${item.word}:</strong> ${item.info}`;
+      };
+      box.appendChild(span);
+    });
+  }
+
+  function searchDict() {
+    const val = document.getElementById('dictInput').value.trim();
+    const res = dictionary[val];
+    document.getElementById('dictResult').innerHTML = res 
+      ? `<strong>${val}:</strong> ${res}` 
+      : "عذرًا، الكلمة غير موجودة في المعجم المصغر حاليًا. جرّب: السؤدد، يرنو، عزيمة.";
+  }
+
+  function toggleCardAnswer() {
+    const ans = document.getElementById('fcAnswer');
+    ans.style.display = ans.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function nextCard(pts) {
+    state.points += pts;
+    saveState();
+    currentCard = (currentCard + 1) % flashcards.length;
+    document.getElementById('fcQuestion').textContent = flashcards[currentCard].q;
+    document.getElementById('fcAnswer').textContent = flashcards[currentCard].a;
+    document.getElementById('fcAnswer').style.display = 'none';
+  }
+
+  function startTimer() {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => {
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        alert("انتهى وقت التركيز! أحسنت، حصلت على 30 نقطة.");
+        state.points += 30;
+        saveState();
+        return;
+      }
+      timeLeft--;
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const s = String(timeLeft % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }, 1000);
+  }
+
+  function resetTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timeLeft = 25 * 60;
+    document.getElementById('timerDisplay').textContent = "25:00";
+  }
+
+  function renderQuiz() {
+    const qBox = document.getElementById('quizContainer');
+    quizQuestions.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.style.marginBottom = "1rem";
+      div.innerHTML = `<p><strong>${item.q}</strong></p>` + item.options.map((opt, oIdx) => `
+        <label style="display:block;margin:0.3rem 0;cursor:pointer;">
+          <input type="radio" name="q${idx}" value="${oIdx}" style="width:auto;margin-left:0.5rem;"> ${opt}
+        </label>
+      `).join('');
+      qBox.appendChild(div);
+    });
+  }
+
+  function submitQuiz() {
+    let score = 0;
+    quizQuestions.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      if (selected && Number(selected.value) === item.ans) score++;
+    });
+    const earned = score * 15;
+    state.points += earned;
+    saveState();
+    document.getElementById('quizScore').textContent = `نتيجتك: ${score} من ${quizQuestions.length} (+${earned} نقطة)`;
+  }
+
+  function toggleTheme() {
+    state.dark = !state.dark;
+    saveState();
+  }
+
+  function openProfile() {
+    document.getElementById('inputName').value = state.name;
+    document.getElementById('inputGrade').value = state.grade;
+    document.getElementById('profileModal').style.display = 'flex';
+  }
+
+  function closeProfile() {
+    document.getElementById('profileModal').style.display = 'none';
+  }
+
+  function saveProfile() {
+    const name = document.getElementById('inputName').value.trim();
+    if (name) state.name = name;
+    state.grade = document.getElementById('inputGrade').value;
+    saveState();
+    closeProfile();
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify(state)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "almoheet-backup.json";
+    a.click();
+  }
+
+  function resetData() {
+    if (confirm("هل أنت متأكد من مسح جميع بياناتك وتقدمك؟")) {
+      localStorage.removeItem('almoheet_state');
+      location.reload();
+    }
+  }
+
+  // تشغيل التهيئة
+  updateUI();
+  renderLessons();
+  initIrab();
+  renderQuiz();
+</script>
+</body>
+</html>
